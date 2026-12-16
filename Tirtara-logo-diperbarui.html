@@ -1,0 +1,2959 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tirtara — Merawat Airnya, Menjaga Kehidupan di Dalamnya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #F3F8FC;
+      --surface: #FFFFFF;
+      --border: #E0ECF5;
+      --sky: #68B5E8;
+      --cerulean: #3C88C9;
+      --marine: #12344D;
+      --slate: #5A768C;
+      --coral: #F39173;
+      --coral-tint: #FFF2EE;
+      --emerald: #199470;
+      --emerald-tint: #E7F7F2;
+      --amber: #D48222;
+      --amber-tint: #FEF5E7;
+      --danger: #D44545;
+      --danger-tint: #FDECEC;
+      --shadow-card: 0 4px 16px rgba(18, 52, 77, 0.05);
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-display: "Fraunces", Georgia, serif;
+      --scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at 14% 10%, #E5F2FC 0%, #F3F8FC 50%, #FDF3EF 100%);
+      color: var(--marine);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body.text-besar { --scale: 1.1; }
+    body.text-ekstra { --scale: 1.2; }
+
+    body.a11y-sun {
+      --bg-canvas: #FFFFFF;
+      --surface: #FFFFFF;
+      --border: #12344D;
+      --marine: #071824;
+      --slate: #12344D;
+      --cerulean: #0D5294;
+      --emerald: #0D6A4E;
+      --danger: #AD1D1D;
+      --shadow-card: none;
+    }
+    body.a11y-sun .card,
+    body.a11y-sun .metric-card,
+    body.a11y-sun .device-card,
+    body.a11y-sun .settings-group {
+      border-width: 2px;
+    }
+
+    body.a11y-reduced *,
+    body.a11y-reduced *::before,
+    body.a11y-reduced *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .font-display { font-family: var(--font-display); }
+
+    /* Non-blocking Right Edge Pull-Tab & Backdrop (< 920px) */
+    .edge-sim-tab {
+      display: none;
+      position: fixed;
+      right: 0;
+      top: 43%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 100px;
+      background: rgba(18, 52, 77, 0.94);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px 0 0 12px;
+      box-shadow: -3px 6px 18px rgba(18, 52, 77, 0.22);
+      cursor: pointer;
+      z-index: 95;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 0;
+      transition: background 0.16s ease;
+    }
+    .edge-sim-tab:hover { background: #12344D; }
+    .edge-sim-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .sim-drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 52, 77, 0.42);
+      backdrop-filter: blur(2px);
+      z-index: 88;
+    }
+    .sim-drawer-backdrop.open { display: block; }
+    .demo-close-btn { display: none; }
+
+    /* Workspace Layout */
+    .workspace {
+      display: flex;
+      gap: 26px;
+      align-items: flex-start;
+      justify-content: center;
+      width: 100%;
+      max-width: 820px;
+    }
+
+    /* Mobile Frame */
+    .phone-frame {
+      width: 100%;
+      max-width: 404px;
+      height: 824px;
+      background: var(--bg-canvas);
+      border-radius: 44px;
+      border: 9px solid #12344D;
+      box-shadow: 0 28px 64px rgba(18, 52, 77, 0.2), 0 0 0 1px rgba(255,255,255,0.65) inset;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    /* Splash Screen with Fade-In & Fade-Out */
+    .splash-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 80;
+      background: radial-gradient(circle at 50% 34%, #FFFFFF 0%, #EEF6FC 55%, #FDF4F0 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px;
+      text-align: center;
+      cursor: pointer;
+      opacity: 1;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    .splash-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @keyframes splashLogoIn {
+      0% { opacity: 0; transform: scale(0.84) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes splashTextIn {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .splash-logo-box {
+      width: 122px;
+      height: 122px;
+      animation: splashLogoIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .splash-brand {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--marine);
+      margin-top: 10px;
+      letter-spacing: -0.02em;
+      opacity: 0;
+      animation: splashTextIn 0.65s ease 0.22s forwards;
+    }
+    .splash-tagline {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--slate);
+      margin-top: 6px;
+      max-width: 268px;
+      opacity: 0;
+      animation: splashTextIn 0.65s ease 0.38s forwards;
+    }
+    .splash-hint {
+      position: absolute;
+      bottom: 28px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cerulean);
+      opacity: 0;
+      animation: splashTextIn 0.65s ease 0.55s forwards;
+    }
+
+    /* Status Bar */
+    .status-bar {
+      background: var(--surface);
+      padding: 9px 18px 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: calc(11px * var(--scale));
+      font-weight: 700;
+      color: var(--marine);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .status-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+    }
+    .net-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--emerald-tint);
+      color: var(--emerald);
+    }
+    .net-pill.offline {
+      background: var(--amber-tint);
+      color: var(--amber);
+    }
+
+    /* Offline Banner */
+    .offline-banner {
+      display: none;
+      background: var(--amber-tint);
+      border-bottom: 1px solid #F3D19E;
+      color: #8A5212;
+      padding: 8px 14px;
+      font-size: calc(11px * var(--scale));
+      font-weight: 600;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .offline-banner.show { display: flex; }
+
+    /* Scrollable Phone Body */
+    .phone-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-behavior: smooth;
+    }
+    .phone-body::-webkit-scrollbar { width: 4px; }
+    .phone-body::-webkit-scrollbar-thumb { background: #CBDCE8; border-radius: 4px; }
+
+    .tab-pane { display: none; flex-direction: column; gap: 14px; }
+    .tab-pane.active { display: flex; }
+
+    /* Top App Header */
+    .app-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 10px 13px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo { width: 38px; height: 38px; flex-shrink: 0; }
+    .brand-meta { min-width: 0; }
+    .brand-title { font-size: calc(18px * var(--scale)); font-weight: 700; color: var(--marine); line-height: 1.1; }
+    .brand-sub { font-size: calc(10.5px * var(--scale)); color: var(--slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .live-clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      border-radius: 12px;
+      font-size: calc(10.5px * var(--scale));
+      font-weight: 700;
+      color: var(--marine);
+      flex-shrink: 0;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(25, 148, 112, 0.2);
+    }
+
+    /* Pond Pills */
+    .pond-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 1px 0 3px;
+    }
+    .pond-pills::-webkit-scrollbar { display: none; }
+    .pond-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--marine);
+      font-family: var(--font-sans);
+      font-size: calc(11.5px * var(--scale));
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(18, 52, 77, 0.04);
+      transition: all 0.16s ease;
+    }
+    .pond-pill.active {
+      background: var(--marine);
+      color: #FFFFFF;
+      border-color: var(--marine);
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .dot-ok { background: var(--emerald); }
+    .dot-warn { background: var(--amber); }
+    .dot-crit { background: var(--danger); }
+    .pill-q {
+      background: var(--coral);
+      color: #12344D;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* HD Underwater Panorama */
+    .panorama-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #3C88C9;
+      box-shadow: 0 10px 24px rgba(18, 52, 77, 0.12);
+    }
+    #pond-canvas {
+      display: block;
+      width: 100%;
+      height: 198px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .pano-top {
+      position: absolute;
+      top: 10px;
+      left: 11px;
+      right: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .pano-chip {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(6px);
+      color: var(--marine);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: calc(10px * var(--scale));
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(18, 52, 77, 0.12);
+    }
+    .pano-q-badge {
+      display: none;
+      position: absolute;
+      bottom: 10px;
+      left: 11px;
+      background: rgba(212, 69, 69, 0.94);
+      color: #FFFFFF;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: calc(10.5px * var(--scale));
+      font-weight: 700;
+      pointer-events: none;
+    }
+    .pano-q-badge.show { display: inline-flex; align-items: center; gap: 5px; }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card.coral-alert {
+      border-color: #F4B9A6;
+      background: var(--coral-tint);
+    }
+    .card.quarantine-card {
+      border-color: #F2B5B5;
+      background: #FFF7F7;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card-title {
+      font-size: calc(13.5px * var(--scale));
+      font-weight: 700;
+      color: var(--marine);
+      line-height: 1.3;
+    }
+    .card-sub {
+      font-size: calc(11.5px * var(--scale));
+      color: var(--slate);
+      line-height: 1.45;
+    }
+    .section-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 3px;
+    }
+    .section-label {
+      font-size: calc(12.5px * var(--scale));
+      font-weight: 800;
+      color: var(--marine);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: calc(10px * var(--scale));
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge-ok { background: var(--emerald-tint); color: var(--emerald); }
+    .badge-warn { background: var(--amber-tint); color: var(--amber); }
+    .badge-crit { background: var(--danger-tint); color: var(--danger); }
+    .badge-coral { background: var(--coral-tint); color: #C55D3E; }
+    .badge-blue { background: #EAF4FC; color: var(--cerulean); }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 13px;
+      padding: 10px 14px;
+      font-family: var(--font-sans);
+      font-size: calc(12px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-primary { background: var(--cerulean); color: #FFFFFF; }
+    .btn-coral { background: var(--coral); color: #FFFFFF; }
+    .btn-danger { background: var(--danger); color: #FFFFFF; }
+    .btn-emerald { background: var(--emerald); color: #FFFFFF; }
+    .btn-soft { background: #EAF4FC; color: var(--cerulean); }
+    .btn-outline { background: var(--surface); color: var(--marine); border: 1px solid var(--border); }
+    .btn-full { width: 100%; }
+
+    /* Slider Box */
+    .slider-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: calc(11.5px * var(--scale));
+      font-weight: 700;
+      color: var(--marine);
+    }
+    input[type="range"] { width: 100%; accent-color: var(--cerulean); cursor: pointer; }
+
+    /* 2x2 Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 11px 12px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: background-color 0.3s ease, border-color 0.2s ease;
+    }
+    .metric-card.is-warn { border-color: #F0C27B; background: #FFFCF6; }
+    .metric-card.is-crit { border-color: #F0A3A3; background: #FFF8F8; }
+    .metric-card.flash { background-color: #EDF6FD; }
+    .metric-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .metric-label { font-size: calc(10.5px * var(--scale)); font-weight: 600; color: var(--slate); }
+    .metric-mid { display: flex; justify-content: space-between; align-items: flex-end; gap: 4px; }
+    .metric-val { font-size: calc(16px * var(--scale)); font-weight: 800; color: var(--marine); line-height: 1.1; }
+    .metric-spark { width: 52px; height: 22px; display: block; flex-shrink: 0; }
+    .metric-ideal { font-size: calc(9.5px * var(--scale)); font-weight: 500; color: var(--slate); }
+    .metric-delta { font-size: calc(10px * var(--scale)); font-weight: 700; }
+    .delta-up { color: var(--cerulean); }
+    .delta-down { color: var(--coral); }
+    .delta-flat { color: var(--slate); }
+
+    /* 4 Devices Grid */
+    .devices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .device-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 11px 12px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .device-card.on { border-color: #B4D7F4; background: #F4FAFF; }
+    .device-card.locked { border-color: #F2B5B5; background: #FFF7F7; }
+    .device-name { font-size: calc(11.5px * var(--scale)); font-weight: 700; color: var(--marine); line-height: 1.3; }
+    .device-state { font-size: calc(10.5px * var(--scale)); font-weight: 700; color: var(--slate); }
+    .device-card.on .device-state { color: var(--cerulean); }
+    .device-card.locked .device-state { color: var(--danger); }
+
+    /* Segmented Controls */
+    .seg-row {
+      display: flex;
+      background: var(--bg-canvas);
+      padding: 3px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 6px 8px;
+      border-radius: 9px;
+      font-family: var(--font-sans);
+      font-size: calc(11px * var(--scale));
+      font-weight: 700;
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--marine);
+      box-shadow: 0 2px 6px rgba(18, 52, 77, 0.08);
+    }
+
+    /* HD Chart Container */
+    .chart-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 10px 8px;
+    }
+    #riwayat-chart-canvas {
+      width: 100%;
+      height: 162px;
+      display: block;
+      cursor: pointer;
+    }
+
+    /* History Feed */
+    .history-item {
+      border-left: 3px solid var(--cerulean);
+      padding: 8px 11px;
+      background: var(--bg-canvas);
+      border-radius: 0 12px 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .history-item.quar { border-left-color: var(--danger); background: var(--danger-tint); }
+    .history-meta { display: flex; justify-content: space-between; font-size: calc(10px * var(--scale)); color: var(--slate); font-weight: 600; }
+    .history-title { font-size: calc(12px * var(--scale)); font-weight: 700; color: var(--marine); }
+    .history-desc { font-size: calc(11px * var(--scale)); color: var(--slate); }
+
+    /* Aerial Map & Legend */
+    .map-box {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #E8F2EE;
+    }
+    .legend-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .legend-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: calc(10.5px * var(--scale));
+      font-weight: 600;
+      color: var(--marine);
+      background: var(--bg-canvas);
+      padding: 7px 9px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+    @keyframes mapPulse {
+      0% { transform: scale(1); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .map-ripple { transform-box: fill-box; transform-origin: center; animation: mapPulse 1.8s infinite ease-out; }
+    @keyframes flowDash { to { stroke-dashoffset: -16; } }
+    .water-flow { stroke-dasharray: 5 5; animation: flowDash 0.9s linear infinite; }
+
+    /* Tab 4: Akun */
+    .profile-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .profile-hero-top {
+      height: 54px;
+      background: linear-gradient(135deg, #68B5E8 0%, #3C88C9 100%);
+    }
+    .profile-hero-body {
+      padding: 0 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .profile-avatar-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: -28px;
+    }
+    .profile-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--marine);
+      color: #FFFFFF;
+      font-size: 19px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(18, 52, 77, 0.16);
+    }
+    .edit-pill-btn {
+      background: #EAF4FC;
+      color: var(--cerulean);
+      border: 1px solid #CBE4F8;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: calc(11.5px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .profile-name {
+      font-size: calc(17px * var(--scale));
+      font-weight: 800;
+      color: var(--marine);
+      line-height: 1.2;
+    }
+    .profile-phone {
+      font-size: calc(12px * var(--scale));
+      font-weight: 600;
+      color: var(--slate);
+      margin-top: 2px;
+    }
+    .profile-farm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: calc(11px * var(--scale));
+      font-weight: 600;
+      color: var(--cerulean);
+      background: #F0F7FD;
+      padding: 5px 10px;
+      border-radius: 10px;
+      align-self: flex-start;
+    }
+
+    .settings-section {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .settings-heading {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--slate);
+      padding: 0 6px;
+    }
+    .settings-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .settings-row:last-child { border-bottom: none; }
+    .settings-row-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+    .icon-squircle {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sq-blue { background: #EAF4FC; color: var(--cerulean); }
+    .sq-coral { background: var(--coral-tint); color: #D46747; }
+    .sq-emerald { background: var(--emerald-tint); color: var(--emerald); }
+    .sq-amber { background: var(--amber-tint); color: var(--amber); }
+    .sq-slate { background: #EEF3F7; color: var(--marine); }
+
+    .settings-text { min-width: 0; }
+    .settings-title {
+      font-size: calc(12.5px * var(--scale));
+      font-weight: 700;
+      color: var(--marine);
+      line-height: 1.25;
+    }
+    .settings-sub {
+      font-size: calc(11px * var(--scale));
+      color: var(--slate);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .ios-switch {
+      width: 44px;
+      height: 26px;
+      border-radius: 999px;
+      background: #CBD8E3;
+      border: none;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+    .ios-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 2px 4px rgba(18, 52, 77, 0.2);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ios-switch.on { background: var(--emerald); }
+    .ios-switch.on::after { transform: translateX(18px); }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 7px 8px 11px;
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 4px;
+      border-radius: 13px;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      font-size: calc(10.5px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-btn.active { color: var(--cerulean); background: #EDF6FD; }
+
+    /* Bottom Sheet Modals */
+    .modal-backdrop {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(18, 52, 77, 0.5);
+      backdrop-filter: blur(2px);
+      z-index: 60;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-height: 88%;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 26px 26px 0 0;
+      padding: 14px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 -12px 32px rgba(18, 52, 77, 0.22);
+    }
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: #CBD8E3;
+      margin: 0 auto 2px;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-label { font-size: calc(11.5px * var(--scale)); font-weight: 700; color: var(--slate); }
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: var(--font-sans);
+      font-size: calc(13px * var(--scale));
+      font-weight: 600;
+      color: var(--marine);
+      background: var(--bg-canvas);
+      outline: none;
+    }
+    .field-input:focus { border-color: var(--cerulean); background: #FFFFFF; }
+    .pin-input {
+      width: 100%;
+      text-align: center;
+      letter-spacing: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      padding: 11px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      color: var(--marine);
+      background: var(--bg-canvas);
+    }
+
+    /* Screening Options */
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--bg-canvas);
+      font-size: calc(11.5px * var(--scale));
+      font-weight: 600;
+      color: var(--marine);
+      cursor: pointer;
+    }
+    .mort-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .mort-pill {
+      padding: 8px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-sans);
+      font-size: calc(11px * var(--scale));
+      font-weight: 700;
+      color: var(--marine);
+      cursor: pointer;
+    }
+    .mort-pill.active { border-color: var(--cerulean); background: #EAF4FC; color: var(--cerulean); }
+
+    /* Toast */
+    .toast {
+      position: absolute;
+      top: 50px;
+      left: 14px;
+      right: 14px;
+      z-index: 70;
+      background: var(--marine);
+      color: #FFFFFF;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(18, 52, 77, 0.25);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.ok { background: var(--emerald); }
+    .toast.warn { background: var(--amber); }
+
+    /* Desktop Simulator Panel */
+    .demo-panel {
+      width: 344px;
+      background: var(--surface);
+      border-radius: 26px;
+      border: 1px solid var(--border);
+      padding: 18px;
+      box-shadow: 0 16px 36px rgba(18, 52, 77, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .sim-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      color: var(--marine);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .sim-btn:hover { border-color: var(--sky); background: #EDF6FD; }
+    .sim-btn.active { border-color: var(--cerulean); background: var(--cerulean); color: #FFFFFF; }
+
+    @media (max-width: 919px) {
+      body { padding: 0; background: var(--bg-canvas); display: block; }
+      .edge-sim-tab { display: flex; }
+      .workspace { flex-direction: column; align-items: center; max-width: 100%; gap: 0; }
+      .phone-frame {
+        max-width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+      .demo-panel {
+        display: flex;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(320px, 86vw);
+        max-height: 100vh;
+        overflow-y: auto;
+        border-radius: 24px 0 0 24px;
+        border-right: none;
+        z-index: 98;
+        box-shadow: -12px 0 36px rgba(18, 52, 77, 0.24);
+        transform: translateX(105%);
+        transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .demo-panel.mobile-open { transform: translateX(0); }
+      .demo-close-btn { display: inline-flex; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Edge Pull-Tab & Backdrop (Mobile < 920px) -->
+  <button id="edge-sim-tab" class="edge-sim-tab" onclick="Tirtara.toggleMobileDemo()" aria-label="Buka Panel Simulasi">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F39173" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+    <span class="edge-sim-label">SIMULASI</span>
+  </button>
+  <div id="sim-drawer-backdrop" class="sim-drawer-backdrop" onclick="Tirtara.closeMobileDemo()"></div>
+
+  <div class="workspace">
+    <!-- ==================== PHONE MOCKUP ==================== -->
+    <div class="phone-frame">
+      <!-- Splash Screen with Fade-In & Fade-Out -->
+      <div id="splash-screen" class="splash-screen" onclick="Tirtara.skipSplash()">
+        <div id="splash-logo" class="splash-logo-box"></div>
+        <div class="splash-brand">Tirtara</div>
+        <div class="splash-tagline">Merawat Airnya, Menjaga Kehidupan di Dalamnya.</div>
+        <div class="splash-hint">Ketuk untuk masuk →</div>
+      </div>
+
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <span id="status-clock" class="tabular-nums">09:30:00 WIB</span>
+        <div class="status-right">
+          <span id="status-net" class="net-pill">4G</span>
+          <span>94%</span>
+        </div>
+      </div>
+
+      <!-- Offline Banner -->
+      <div id="offline-banner" class="offline-banner">
+        <span>●</span>
+        <span>Mode Lokal (LoRa): Perangkat kolam tetap aktif &amp; dapat dikendalikan tanpa sinyal internet.</span>
+      </div>
+
+      <!-- Toast -->
+      <div id="app-toast" class="toast"></div>
+
+      <!-- Scrollable Body -->
+      <div class="phone-body" id="phone-body">
+        <!-- ========== TAB 1: BERANDA ========== -->
+        <section id="tab-beranda" class="tab-pane active">
+          <div class="app-header">
+            <div class="brand-group">
+              <div id="header-logo" class="brand-logo"></div>
+              <div class="brand-meta">
+                <div class="brand-title font-display">Tirtara</div>
+                <div id="header-greeting" class="brand-sub">Halo, User Prototype</div>
+              </div>
+            </div>
+            <div class="live-clock-pill tabular-nums">
+              <span class="live-dot"></span>
+              <span id="home-clock">09:30:00 WIB</span>
+            </div>
+          </div>
+
+          <div id="pond-pills" class="pond-pills"></div>
+
+          <!-- HD Interactive Underwater Panorama -->
+          <div class="panorama-card">
+            <canvas id="pond-canvas"></canvas>
+            <div class="pano-top">
+              <span id="pano-pond-chip" class="pano-chip">Kolam A1 · Udang Vaname</span>
+              <span id="pano-weather-chip" class="pano-chip">Cerah</span>
+            </div>
+            <div id="pano-q-badge" class="pano-q-badge">Mode Karantina Aktif</div>
+          </div>
+
+          <!-- Saran Perawatan Air -->
+          <div id="care-card" class="card"></div>
+
+          <!-- 4 Live Water Parameters (2x2) -->
+          <div class="section-row">
+            <span id="metrics-heading" class="section-label">Parameter Air Langsung</span>
+            <span class="badge badge-ok">● Sensor Aktif</span>
+          </div>
+          <div id="metrics-grid" class="metrics-grid"></div>
+
+          <!-- Skrining Gejala Cepat Entry Card -->
+          <div id="screening-card" class="card"></div>
+
+          <!-- 4 Perangkat Penjaga Air -->
+          <div class="section-row">
+            <span class="section-label">Perangkat Penjaga Air</span>
+            <span class="card-sub">Izin PIN / Sidik Jari</span>
+          </div>
+          <div id="devices-grid" class="devices-grid"></div>
+        </section>
+
+        <!-- ========== TAB 2: RIWAYAT ========== -->
+        <section id="tab-riwayat" class="tab-pane">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 id="riwayat-title" class="card-title font-display">Tren Air · Kolam A1</h2>
+                <p id="riwayat-sub" class="card-sub">Udang Vaname · Zona hijau batas aman</p>
+              </div>
+              <div class="seg-row" style="width: 124px;">
+                <button id="tf-h24" class="seg-btn active" onclick="Tirtara.setTimeframe('h24')">24 Jam</button>
+                <button id="tf-d7" class="seg-btn" onclick="Tirtara.setTimeframe('d7')">7 Hari</button>
+              </div>
+            </div>
+
+            <div class="seg-row">
+              <button id="cm-do" class="seg-btn active" onclick="Tirtara.setChartMetric('do')">DO</button>
+              <button id="cm-temp" class="seg-btn" onclick="Tirtara.setChartMetric('temp')">Suhu</button>
+              <button id="cm-ph" class="seg-btn" onclick="Tirtara.setChartMetric('ph')">pH</button>
+              <button id="cm-sal" class="seg-btn" onclick="Tirtara.setChartMetric('sal')">Salinitas</button>
+            </div>
+
+            <div class="chart-box">
+              <div class="card-head" style="margin-bottom: 6px;">
+                <span id="chart-pt-label" class="card-sub" style="font-weight:700;">Kini</span>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span id="chart-pt-val" class="card-title tabular-nums">5,40 mg/L</span>
+                  <span id="chart-pt-badge" class="badge badge-ok">Aman</span>
+                </div>
+              </div>
+              <canvas id="riwayat-chart-canvas"></canvas>
+            </div>
+
+            <p id="chart-summary" class="card-sub" style="color: var(--marine); font-weight: 600;"></p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title font-display">Riwayat Perawatan &amp; Keputusan</h3>
+              <span id="history-count" class="badge badge-blue">3 Catatan</span>
+            </div>
+            <div id="history-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </section>
+
+        <!-- ========== TAB 3: LOKASI ========== -->
+        <section id="tab-lokasi" class="tab-pane">
+          <div class="card">
+            <div>
+              <h2 class="card-title font-display">Peta Denah &amp; Saluran Air</h2>
+              <p id="site-supply-desc" class="card-sub">Pasokan air payau pasang normal · Cerah 29°C</p>
+            </div>
+            <div class="seg-row">
+              <button id="site-sedati" class="seg-btn active" onclick="Tirtara.setSite('sedati')">Tambak Sedati, Sidoarjo</button>
+              <button id="site-manyar" class="seg-btn" onclick="Tirtara.setSite('manyar')">Tambak Manyar, Gresik</button>
+            </div>
+            <div id="aerial-map-box" class="map-box"></div>
+            <div id="map-legend-row" class="legend-row"></div>
+          </div>
+
+          <div id="map-detail-card" class="card"></div>
+          <div id="radar-card" class="card"></div>
+        </section>
+
+        <!-- ========== TAB 4: AKUN ========== -->
+        <section id="tab-akun" class="tab-pane">
+          <div class="profile-hero">
+            <div class="profile-hero-top"></div>
+            <div class="profile-hero-body">
+              <div class="profile-avatar-row">
+                <div id="profile-avatar" class="profile-avatar">UP</div>
+                <button class="edit-pill-btn" onclick="Tirtara.openEditProfileModal()">Edit Profil</button>
+              </div>
+              <div>
+                <div id="profile-name" class="profile-name">User Prototype</div>
+                <div id="profile-phone" class="profile-phone tabular-nums">0800-0000-0000</div>
+              </div>
+              <div id="profile-farm" class="profile-farm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <span id="profile-farm-text">Tambak Pesisir Sedati · 4 Kolam Aktif</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="settings-heading">Notifikasi &amp; Alarm Tambak</div>
+            <div class="settings-group">
+              <div class="settings-row">
+                <div class="settings-row-left">
+                  <div class="icon-squircle sq-blue">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  </div>
+                  <div class="settings-text">
+                    <div class="settings-title">Peringatan Kritis Kualitas Air</div>
+                    <div class="settings-sub">Notifikasi segera saat DO, suhu, atau pH kritis</div>
+                  </div>
+                </div>
+                <button id="notif-water" class="ios-switch on" onclick="Tirtara.toggleNotif('water')"></button>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-left">
+                  <div class="icon-squircle sq-coral">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+                  </div>
+                  <div class="settings-text">
+                    <div class="settings-title">Radar Biosekuriti Wilayah</div>
+                    <div class="settings-sub">Laporan gejala wabah anonim radius 5 km</div>
+                  </div>
+                </div>
+                <button id="notif-radar" class="ios-switch on" onclick="Tirtara.toggleNotif('radar')"></button>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-left">
+                  <div class="icon-squircle sq-amber">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </div>
+                  <div class="settings-text">
+                    <div class="settings-title">Panggilan Suara Darurat (&gt;10 mnt)</div>
+                    <div class="settings-sub">Hubungi telepon jika alarm tak direspons</div>
+                  </div>
+                </div>
+                <button id="notif-call" class="ios-switch on" onclick="Tirtara.toggleNotif('call')"></button>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-left">
+                  <div class="icon-squircle sq-coral">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  </div>
+                  <div class="settings-text">
+                    <div class="settings-title">Uji Bunyi &amp; Getar Alarm</div>
+                    <div class="settings-sub">Pastikan nada peringatan terdengar jelas</div>
+                  </div>
+                </div>
+                <button id="btn-test-alarm" class="btn btn-soft" style="padding:7px 12px;font-size:11.5px;border-radius:10px;" onclick="Tirtara.testAlarm()">Uji</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="settings-heading">Aksesibilitas Lapangan</div>
+            <div class="settings-group">
+              <div class="settings-row" style="flex-direction:column;align-items:stretch;gap:9px;">
+                <div class="settings-row-left">
+                  <div class="icon-squircle sq-blue">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                  </div>
+                  <div class="settings-text">
+                    <div class="settings-title">Ukuran Teks</div>
+                    <div class="settings-sub">Sesuaikan keterbacaan di tepi kolam</div>
+                  </div>
+                </div>
+                <div class="seg-row">
+                  <button id="ts-normal" class="seg-btn active" onclick="Tirtara.setTextSize('normal')">Normal</button>
+                  <button id="ts-besar" class="seg-btn" onclick="Tirtara.setTextSize('besar')">Besar</button>
+                  <button id="ts-ekstra" class="seg-btn" onclick="Tirtara.setTextSize('ekstra')">Ekstra</button>
+                </div>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-left">
+                  <div class="icon-squircle sq-amber">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                  </div>
+                  <div class="settings-text">
+                    <div class="settings-title">Mode Terik Matahari</div>
+                    <div class="settings-sub">Kontras tinggi untuk layar luar ruangan</div>
+                  </div>
+                </div>
+                <button id="a11y-sun" class="ios-switch" onclick="Tirtara.toggleA11y('sun')"></button>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-left">
+                  <div class="icon-squircle sq-emerald">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="10" y1="15" x2="10" y2="9"/><line x1="14" y1="15" x2="14" y2="9"/></svg>
+                  </div>
+                  <div class="settings-text">
+                    <div class="settings-title">Kurangi Animasi</div>
+                    <div class="settings-sub">Tenangkan gerakan &amp; hemat daya baterai</div>
+                  </div>
+                </div>
+                <button id="a11y-reduced" class="ios-switch" onclick="Tirtara.toggleA11y('reduced')"></button>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-left">
+                  <div class="icon-squircle sq-blue">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  </div>
+                  <div class="settings-text">
+                    <div class="settings-title">Bahasa Sederhana Lapangan</div>
+                    <div class="settings-sub">Ganti istilah teknis jadi bahasa harian</div>
+                  </div>
+                </div>
+                <button id="a11y-simple" class="ios-switch" onclick="Tirtara.toggleA11y('simple')"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="settings-heading">Perangkat &amp; Sistem</div>
+            <div class="settings-group">
+              <div class="settings-row">
+                <div class="settings-row-left">
+                  <div class="icon-squircle sq-emerald">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                  </div>
+                  <div class="settings-text">
+                    <div class="settings-title">Status Jaringan Tambak</div>
+                    <div id="sys-net-sub" class="settings-sub">Terhubung ke jaringan seluler 4G</div>
+                  </div>
+                </div>
+                <span id="sys-net-badge" class="badge badge-ok">Online</span>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-left">
+                  <div class="icon-squircle sq-slate">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                  </div>
+                  <div class="settings-text">
+                    <div class="settings-title">Versi Aplikasi</div>
+                    <div class="settings-sub">Tirtara v1.5 · Prototipe</div>
+                  </div>
+                </div>
+                <span class="badge badge-blue">Stabil</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <button id="nav-beranda" class="nav-btn active" onclick="Tirtara.switchTab('beranda')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          <span>Beranda</span>
+        </button>
+        <button id="nav-riwayat" class="nav-btn" onclick="Tirtara.switchTab('riwayat')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
+          <span>Riwayat</span>
+        </button>
+        <button id="nav-lokasi" class="nav-btn" onclick="Tirtara.switchTab('lokasi')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span>Lokasi</span>
+        </button>
+        <button id="nav-akun" class="nav-btn" onclick="Tirtara.switchTab('akun')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+          <span>Akun</span>
+        </button>
+      </nav>
+
+      <!-- ========== MODAL 1: PIN / SIDIK JARI ========== -->
+      <div id="pin-modal" class="modal-backdrop">
+        <div class="modal-sheet">
+          <div class="sheet-handle"></div>
+          <div class="card-head">
+            <div>
+              <h3 class="card-title font-display">Konfirmasi Persetujuan Anda</h3>
+              <p id="pin-action-desc" class="card-sub">Pastikan langkah perawatan air sudah sesuai.</p>
+            </div>
+            <button class="btn btn-outline" style="padding:5px 10px;" onclick="Tirtara.closePinModal()">✕</button>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="pin-input">Masukkan PIN 4 Digit (Demo: 1234)</label>
+            <input id="pin-input" class="pin-input tabular-nums" type="password" maxlength="4" value="1234" />
+          </div>
+          <button class="btn btn-primary btn-full" onclick="Tirtara.confirmPin(false)">Konfirmasi dengan PIN</button>
+          <button class="btn btn-emerald btn-full" onclick="Tirtara.confirmPin(true)">Konfirmasi Sidik Jari (1-Ketuk)</button>
+        </div>
+      </div>
+
+      <!-- ========== MODAL 2: EDIT PROFIL ========== -->
+      <div id="edit-profile-modal" class="modal-backdrop">
+        <div class="modal-sheet">
+          <div class="sheet-handle"></div>
+          <div class="card-head">
+            <div>
+              <h3 class="card-title font-display">Edit Profil Pengelola</h3>
+              <p class="card-sub">Perbarui identitas untuk laporan &amp; panggilan darurat.</p>
+            </div>
+            <button class="btn btn-outline" style="padding:5px 10px;" onclick="Tirtara.closeEditProfileModal()">✕</button>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="edit-name">Nama Pengelola</label>
+            <input id="edit-name" class="field-input" type="text" value="User Prototype" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="edit-phone">Nomor HP / Peringatan</label>
+            <input id="edit-phone" class="field-input tabular-nums" type="text" value="0800-0000-0000" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="edit-farm">Nama Tambak</label>
+            <input id="edit-farm" class="field-input" type="text" value="Tambak Pesisir Sedati" />
+          </div>
+          <button class="btn btn-primary btn-full" onclick="Tirtara.saveProfile()">Simpan Perubahan</button>
+        </div>
+      </div>
+
+      <!-- ========== MODAL 3: GATED 3-STEP SKRINING GEJALA CEPAT ========== -->
+      <div id="screening-modal" class="modal-backdrop">
+        <div class="modal-sheet">
+          <div class="sheet-handle"></div>
+          <div class="card-head">
+            <div>
+              <h3 class="card-title font-display">Skrining Gejala Cepat (2 Menit)</h3>
+              <p id="scr-pond-sub" class="card-sub">Kolam A1 · Udang Vaname</p>
+            </div>
+            <button class="btn btn-outline" style="padding:5px 10px;" onclick="Tirtara.closeScreeningModal()">✕</button>
+          </div>
+
+          <div id="scr-step-input" style="display:flex;flex-direction:column;gap:11px;">
+            <div class="field-label">1. Gejala Visual yang Terlihat di Kolam:</div>
+            <div id="scr-symptoms-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+
+            <div class="field-label">2. Perkiraan Kematian Harian:</div>
+            <div id="scr-mort-grid" class="mort-grid"></div>
+
+            <div class="slider-box">
+              <div class="slider-top">
+                <span>3. Umur Budidaya (DOC)</span>
+                <span id="scr-doc-val" class="tabular-nums">54 Hari</span>
+              </div>
+              <input id="scr-doc-slider" type="range" min="15" max="110" value="54" oninput="Tirtara.onDocSliderChange(this.value)" />
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg-canvas);padding:9px 11px;border-radius:13px;border:1px solid var(--border);">
+              <div>
+                <div style="font-size:11.5px;font-weight:700;">4. Foto Sampel Anco (Opsional)</div>
+                <div id="scr-photo-status" class="card-sub">Belum diambil</div>
+              </div>
+              <button type="button" class="btn btn-soft" style="padding:7px 10px;font-size:11px;" onclick="Tirtara.captureAncoPhoto()">Ambil Foto</button>
+            </div>
+            <div id="scr-photo-preview"></div>
+
+            <button id="scr-analyze-btn" class="btn btn-primary btn-full" disabled onclick="Tirtara.submitScreening()">
+              Analisis Gejala Sekarang
+            </button>
+          </div>
+
+          <div id="scr-step-loading" style="display:none;padding:28px 10px;text-align:center;flex-direction:column;align-items:center;gap:10px;">
+            <div id="scr-loading-logo" style="width:52px;height:52px;"></div>
+            <div class="card-title font-display">Memeriksa gejala &amp; kondisi air kolam...</div>
+            <p class="card-sub">Mencocokkan hasil observasi dengan toleransi biologis spesies.</p>
+          </div>
+
+          <div id="scr-step-result" style="display:none;flex-direction:column;gap:10px;">
+            <div id="scr-result-box" class="card" style="background:var(--bg-canvas);box-shadow:none;"></div>
+            <div id="scr-decision-box" class="card coral-alert" style="display:none;box-shadow:none;"></div>
+            <button id="scr-quar-btn" class="btn btn-danger btn-full" onclick="Tirtara.requestQuarantineToggle()">Aktifkan Mode Karantina Kolam</button>
+            <button class="btn btn-outline btn-full" onclick="Tirtara.resetScreening()">Ulangi / Edit Pemeriksaan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== DESKTOP SIMULATOR PANEL ==================== -->
+    <aside id="demo-panel" class="demo-panel">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title font-display" style="font-size:16px;">Simulasi Kondisi Lapangan</h2>
+          <p class="card-sub">Uji respons Tirtara secara langsung</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="btn btn-soft" style="padding:6px 10px;font-size:11px;border-radius:10px;" onclick="Tirtara.replaySplash()">▶ Intro Logo</button>
+          <button class="btn btn-outline demo-close-btn" style="padding:5px 9px;font-size:11px;border-radius:10px;" onclick="Tirtara.closeMobileDemo()">✕</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div class="field-label">6 Skenario Lapangan</div>
+        <button id="sim-normal" class="sim-btn active" onclick="Tirtara.applyScenario('normal')">1. Normal &amp; Tenang</button>
+        <button id="sim-hujan" class="sim-btn" onclick="Tirtara.applyScenario('hujan')">2. Hujan Deras &amp; DO Anjlok</button>
+        <button id="sim-panas" class="sim-btn" onclick="Tirtara.applyScenario('panas')">3. Siang Terik &amp; Suhu Naik</button>
+        <button id="sim-asam" class="sim-btn" onclick="Tirtara.applyScenario('asam')">4. pH Air Turun</button>
+        <button id="sim-wabah" class="sim-btn" onclick="Tirtara.applyScenario('wabah')">5. Indikasi Wabah / Stres Virus</button>
+        <button id="sim-radar" class="sim-btn" onclick="Tirtara.applyScenario('radar')">6. Radar Wabah Wilayah (3 km)</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Kecepatan Jam &amp; Siklus</label>
+        <div class="seg-row">
+          <button id="time-real" class="seg-btn active" onclick="Tirtara.setTimeMode('real')">Jam Asli</button>
+          <button id="time-fast" class="seg-btn" onclick="Tirtara.setTimeMode('fast')">Cepat (Siklus 24 Jam)</button>
+        </div>
+      </div>
+
+      <div class="settings-row" style="padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--bg-canvas);">
+        <div>
+          <div class="settings-title">Mode Lokal (Tanpa Sinyal)</div>
+          <div class="settings-sub">Kendali langsung via LoRa tambak</div>
+        </div>
+        <button id="demo-offline-switch" class="ios-switch" onclick="Tirtara.toggleOffline()"></button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function $(id) { return document.getElementById(id); }
+      function setText(id, txt) { const el = $(id); if (el) el.textContent = txt; }
+      function setHTML(id, html) { const el = $(id); if (el) el.innerHTML = html; }
+
+      // ---------- LOGO APLIKASI ----------
+      function renderTirtaraLogoSVG(size, className) {
+        const dim = size ? `width="${size}" height="${size}"` : 'width="100%" height="100%"';
+        const cls = className ? ` class="${className}"` : '';
+        return `<img src="data:image/webp;base64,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" alt="Logo Tirtara" ${dim}${cls} style="display:block;object-fit:contain;" aria-hidden="true">`;
+      }
+
+      // ---------- HD RETINA CANVAS HELPER ----------
+      function setupRetinaCanvas(canvas, cssW, cssH) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        const w = Math.max(1, Math.round(cssW));
+        const h = Math.max(1, Math.round(cssH));
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      // ---------- BIOLOGICAL DATA ----------
+      const SITES = {
+        sedati: { name: 'Tambak Sedati, Sidoarjo', supply: 'Pasokan air payau pasang normal · Cerah 29°C' },
+        manyar: { name: 'Tambak Manyar, Gresik', supply: 'Saluran tandon payau penuh · Berawan 30°C' }
+      };
+
+      const SYMPTOMS_LIST = [
+        'Bintik putih di karapas / tubuh',
+        'Nafsu makan turun di anco (>30%)',
+        'Berenang lesu di tepi kolam',
+        'Warna tubuh kemerahan atau pucat',
+        'Kematian harian mulai meningkat'
+      ];
+
+      const MORTALITY_OPTS = [
+        { id: '0', label: '0 ekor/hari', score: 0 },
+        { id: '1-10', label: '1–10 ekor/hari', score: 1 },
+        { id: '10-50', label: '10–50 ekor/hari', score: 2 },
+        { id: '>50', label: '>50 ekor/hari', score: 3 }
+      ];
+
+      function createInitialPonds() {
+        return {
+          A1: {
+            id: 'A1', name: 'Kolam A1', species: 'Udang Vaname', speciesKey: 'vaname', doc: 54,
+            quarantined: false, do: 5.4, temp: 29.5, ph: 7.9, sal: 20.0, baseSal: 20.0,
+            deltas: { do: 0.02, temp: 0.01, ph: 0.01, sal: 0.0 },
+            limits: {
+              do: { min: 4.5, max: 7.0, critMin: 4.0, critMax: 99, label: 'Ideal: 4,5–7,0 mg/L' },
+              temp: { min: 28.0, max: 32.0, critMin: 26.5, critMax: 33.5, label: 'Ideal: 28–32 °C' },
+              ph: { min: 7.5, max: 8.5, critMin: 7.0, critMax: 9.0, label: 'Ideal: 7,5–8,5' },
+              sal: { min: 15.0, max: 25.0, critMin: 10.0, critMax: 30.0, label: 'Ideal: 15–25 ppt' }
+            },
+            h24: {
+              do: [5.2, 5.1, 5.0, 5.2, 5.3, 5.4, 5.4],
+              temp: [28.8, 28.6, 28.7, 29.2, 29.7, 29.6, 29.5],
+              ph: [7.8, 7.8, 7.7, 7.8, 7.9, 7.9, 7.9],
+              sal: [19.8, 19.9, 20.0, 20.0, 20.1, 20.0, 20.0]
+            },
+            d7: {
+              do: [5.1, 5.2, 5.0, 5.3, 5.2, 5.4, 5.4],
+              temp: [29.0, 29.3, 29.1, 29.4, 29.6, 29.4, 29.5],
+              ph: [7.8, 7.8, 7.9, 7.9, 7.8, 7.9, 7.9],
+              sal: [19.6, 19.8, 20.0, 20.2, 20.0, 19.9, 20.0]
+            },
+            devices: { kincir: true, pakan: true, sirkulasi: false, phPump: false }
+          },
+          A2: {
+            id: 'A2', name: 'Kolam A2', species: 'Ikan Nila Salin', speciesKey: 'nila', doc: 68,
+            quarantined: false, do: 5.6, temp: 28.1, ph: 7.6, sal: 15.0, baseSal: 15.0,
+            deltas: { do: 0.01, temp: -0.02, ph: 0.01, sal: 0.0 },
+            limits: {
+              do: { min: 5.0, max: 7.0, critMin: 4.0, critMax: 99, label: 'Ideal: 5,0–7,0 mg/L' },
+              temp: { min: 25.0, max: 30.0, critMin: 23.5, critMax: 32.0, label: 'Ideal: 25–30 °C' },
+              ph: { min: 6.5, max: 8.5, critMin: 6.0, critMax: 9.0, label: 'Ideal: 6,5–8,5' },
+              sal: { min: 10.0, max: 20.0, critMin: 5.0, critMax: 25.0, label: 'Ideal: 10–20 ppt' }
+            },
+            h24: {
+              do: [5.4, 5.3, 5.2, 5.4, 5.5, 5.6, 5.6],
+              temp: [27.8, 27.6, 27.5, 28.0, 28.4, 28.2, 28.1],
+              ph: [7.5, 7.5, 7.4, 7.5, 7.6, 7.6, 7.6],
+              sal: [14.9, 14.9, 15.0, 15.0, 15.1, 15.0, 15.0]
+            },
+            d7: {
+              do: [5.3, 5.4, 5.2, 5.5, 5.4, 5.6, 5.6],
+              temp: [28.0, 28.3, 27.9, 28.2, 28.4, 28.1, 28.1],
+              ph: [7.5, 7.6, 7.5, 7.6, 7.7, 7.6, 7.6],
+              sal: [14.8, 15.0, 15.1, 15.0, 15.2, 15.0, 15.0]
+            },
+            devices: { kincir: true, pakan: true, sirkulasi: false, phPump: false }
+          },
+          B1: {
+            id: 'B1', name: 'Kolam B1', species: 'Ikan Bandeng', speciesKey: 'bandeng', doc: 82,
+            quarantined: false, do: 5.3, temp: 29.0, ph: 7.8, sal: 22.0, baseSal: 22.0,
+            deltas: { do: 0.01, temp: 0.02, ph: 0.0, sal: 0.01 },
+            limits: {
+              do: { min: 4.5, max: 7.0, critMin: 4.0, critMax: 99, label: 'Ideal: 4,5–7,0 mg/L' },
+              temp: { min: 27.0, max: 32.0, critMin: 25.0, critMax: 34.0, label: 'Ideal: 27–32 °C' },
+              ph: { min: 7.0, max: 8.5, critMin: 6.5, critMax: 9.0, label: 'Ideal: 7,0–8,5' },
+              sal: { min: 15.0, max: 30.0, critMin: 10.0, critMax: 35.0, label: 'Ideal: 15–30 ppt' }
+            },
+            h24: {
+              do: [5.2, 5.1, 5.0, 5.2, 5.3, 5.3, 5.3],
+              temp: [28.5, 28.3, 28.4, 28.9, 29.3, 29.1, 29.0],
+              ph: [7.7, 7.7, 7.7, 7.8, 7.8, 7.8, 7.8],
+              sal: [21.8, 21.9, 22.0, 22.0, 22.1, 22.0, 22.0]
+            },
+            d7: {
+              do: [5.2, 5.3, 5.1, 5.3, 5.4, 5.3, 5.3],
+              temp: [28.9, 29.1, 28.8, 29.0, 29.2, 28.9, 29.0],
+              ph: [7.8, 7.7, 7.8, 7.8, 7.9, 7.8, 7.8],
+              sal: [21.8, 22.0, 22.1, 22.0, 22.2, 22.0, 22.0]
+            },
+            devices: { kincir: true, pakan: true, sirkulasi: false, phPump: false }
+          },
+          C1: {
+            id: 'C1', name: 'Kolam C1', species: 'Udang Windu', speciesKey: 'windu', doc: 45,
+            quarantined: false, do: 5.2, temp: 29.3, ph: 7.95, sal: 20.5, baseSal: 20.5,
+            deltas: { do: 0.02, temp: 0.01, ph: 0.0, sal: 0.01 },
+            limits: {
+              do: { min: 4.5, max: 7.0, critMin: 4.0, critMax: 99, label: 'Ideal: 4,5–7,0 mg/L' },
+              temp: { min: 28.0, max: 31.0, critMin: 26.5, critMax: 33.0, label: 'Ideal: 28–31 °C' },
+              ph: { min: 7.5, max: 8.5, critMin: 7.0, critMax: 9.0, label: 'Ideal: 7,5–8,5' },
+              sal: { min: 15.0, max: 25.0, critMin: 10.0, critMax: 30.0, label: 'Ideal: 15–25 ppt' }
+            },
+            h24: {
+              do: [5.1, 5.0, 5.0, 5.1, 5.2, 5.2, 5.2],
+              temp: [29.0, 28.8, 28.9, 29.2, 29.6, 29.4, 29.3],
+              ph: [7.9, 7.9, 7.8, 7.9, 8.0, 7.95, 7.95],
+              sal: [20.4, 20.4, 20.5, 20.5, 20.6, 20.5, 20.5]
+            },
+            d7: {
+              do: [5.2, 5.3, 5.1, 5.2, 5.3, 5.2, 5.2],
+              temp: [29.1, 29.3, 29.0, 29.2, 29.5, 29.3, 29.3],
+              ph: [7.9, 7.9, 8.0, 7.9, 7.9, 8.0, 7.95],
+              sal: [20.3, 20.4, 20.5, 20.6, 20.5, 20.5, 20.5]
+            },
+            devices: { kincir: true, pakan: true, sirkulasi: false, phPump: false }
+          }
+        };
+      }
+
+      // ---------- APPLICATION STATE ----------
+      const state = {
+        tab: 'beranda',
+        pondId: 'A1',
+        ponds: createInitialPonds(),
+        scenario: 'normal',
+        weather: 'clear',
+        timeMode: 'real',
+        simMinutes: 9 * 60 + 30,
+        offline: false,
+        siteKey: 'sedati',
+        inletClosed: false,
+        radarAlert: null,
+        mapSelectedSymbol: null,
+        mapSelectedInfo: null,
+        chartMetric: 'do',
+        chartTf: 'h24',
+        chartPointIdx: 6,
+        chartHitPoints: [],
+        careSuggestion: null,
+        pendingAction: null,
+        screening: { step: 'input', checkedSymptoms: [], mortality: null, photoTakenAt: null, lastResult: null },
+        userName: 'User Prototype',
+        userPhone: '0800-0000-0000',
+        farmName: 'Tambak Pesisir Sedati',
+        notif: { water: true, radar: true, call: true },
+        a11y: { textSize: 'normal', sun: false, reduced: false, simple: false },
+        history: [
+          { time: 'Hari ini, 06:30 WIB', pond: 'Kolam A1 · Udang Vaname', by: 'User Prototype', title: 'Penyesuaian Pakan Otomatis (-10%)', desc: 'Menjaga sisa pakan agar oksigen & pH tetap seimbang.', quar: false },
+          { time: 'Kemarin, 14:15 WIB', pond: 'Kolam A2 · Ikan Nila Salin', by: 'User Prototype', title: 'Sirkulasi Air Segar 20 Menit', desc: 'Disetujui saat suhu siang naik ke 31,4°C.', quar: false },
+          { time: '2 hari lalu, 02:50 WIB', pond: 'Kolam C1 · Udang Windu', by: 'User Prototype', title: 'Aktivasi Kincir Cadangan', desc: 'Disetujui setelah hujan malam menurunkan oksigen.', quar: false }
+        ]
+      };
+
+      // ---------- SPLASH SCREEN ----------
+      let splashTimer = null;
+      function playSplash() {
+        const el = $('splash-screen');
+        if (!el) return;
+        clearTimeout(splashTimer);
+        el.classList.remove('fade-out');
+        splashTimer = setTimeout(() => el.classList.add('fade-out'), 2200);
+      }
+
+      // ---------- BIOLOGICAL EVALUATION ----------
+      function evalMetric(pond, key, val) {
+        const lim = pond.limits[key];
+        if (val < lim.critMin || val > lim.critMax) return { level: 'crit', label: 'Kritis', badge: 'badge-crit', card: 'is-crit' };
+        if (val < lim.min || val > lim.max) return { level: 'warn', label: 'Waspada', badge: 'badge-warn', card: 'is-warn' };
+        return { level: 'ok', label: 'Aman', badge: 'badge-ok', card: '' };
+      }
+
+      function getPondStatus(pond) {
+        if (pond.quarantined) return { label: 'Karantina', dot: 'dot-crit', badge: 'badge-crit' };
+        const lvls = ['do', 'temp', 'ph', 'sal'].map((k) => evalMetric(pond, k, pond[k]).level);
+        if (lvls.includes('crit')) return { label: 'Kritis', dot: 'dot-crit', badge: 'badge-crit' };
+        if (lvls.includes('warn')) return { label: 'Waspada', dot: 'dot-warn', badge: 'badge-warn' };
+        return { label: 'Aman', dot: 'dot-ok', badge: 'badge-ok' };
+      }
+
+      // ---------- CLOCK & LIVE SENSORS ----------
+      function getCurrentHourFloat() {
+        if (state.timeMode === 'fast') return (state.simMinutes % 1440) / 60;
+        const now = new Date();
+        return now.getHours() + now.getMinutes() / 60;
+      }
+
+      function getFormattedTime(withSec) {
+        if (state.timeMode === 'fast') {
+          const total = Math.floor(state.simMinutes) % 1440;
+          const h = String(Math.floor(total / 60)).padStart(2, '0');
+          const m = String(total % 60).padStart(2, '0');
+          return withSec ? `${h}:${m}:00 WIB` : `${h}:${m} WIB`;
+        }
+        const now = new Date();
+        const h = String(now.getHours()).padStart(2, '0');
+        const m = String(now.getMinutes()).padStart(2, '0');
+        const s = String(now.getSeconds()).padStart(2, '0');
+        return withSec ? `${h}:${m}:${s} WIB` : `${h}:${m} WIB`;
+      }
+
+      function tickClock() {
+        if (state.timeMode === 'fast') state.simMinutes = (state.simMinutes + 12) % 1440;
+        const t = getFormattedTime(true);
+        setText('status-clock', t);
+        setText('home-clock', t);
+      }
+
+      function tickSensors() {
+        const hr = getCurrentHourFloat();
+        const diurnal = Math.sin(((hr - 8) / 24) * Math.PI * 2);
+
+        Object.values(state.ponds).forEach((p) => {
+          const prev = { do: p.do, temp: p.temp, ph: p.ph, sal: p.sal };
+          const midT = (p.limits.temp.min + p.limits.temp.max) / 2;
+          const midPh = (p.limits.ph.min + p.limits.ph.max) / 2;
+
+          let tTemp = midT + 1.1 * diurnal;
+          let tDo = (p.limits.do.min + 0.8) + 0.45 * diurnal;
+          let tPh = midPh + 0.16 * diurnal;
+          let tSal = p.baseSal + 0.35 * diurnal;
+
+          if (state.weather === 'rain') { tTemp -= 2.4; tDo = 3.45; tPh -= 0.5; tSal = Math.max(8, p.baseSal - 3.6); }
+          if (state.weather === 'heat') { tTemp = p.limits.temp.max + 1.25; tPh += 0.35; tSal += 2.0; }
+          if (state.scenario === 'asam' && p.id === state.pondId) { tPh = p.limits.ph.critMin - 0.35; }
+          if (state.scenario === 'wabah' && p.id === 'A1') { tTemp = 26.2; tDo = 3.7; }
+
+          if (p.devices.kincir) tDo += 0.45; else tDo -= 0.85;
+          if (p.devices.sirkulasi && !p.quarantined) { tTemp += (midT - p.temp) * 0.35; tSal += (p.baseSal - p.sal) * 0.35; }
+          if (p.devices.phPump) tPh = midPh;
+
+          const rate = state.timeMode === 'fast' ? 0.28 : 0.16;
+          p.do = Number(Math.max(2.5, Math.min(7.4, p.do + (tDo - p.do) * rate + (Math.random() - 0.5) * 0.06)).toFixed(2));
+          p.temp = Number(Math.max(22.0, Math.min(35.0, p.temp + (tTemp - p.temp) * rate + (Math.random() - 0.5) * 0.06)).toFixed(2));
+          p.ph = Number(Math.max(5.5, Math.min(9.4, p.ph + (tPh - p.ph) * rate + (Math.random() - 0.5) * 0.04)).toFixed(2));
+          p.sal = Number(Math.max(5.0, Math.min(35.0, p.sal + (tSal - p.sal) * rate + (Math.random() - 0.5) * 0.1)).toFixed(1));
+
+          p.deltas = {
+            do: Number((p.do - prev.do).toFixed(2)),
+            temp: Number((p.temp - prev.temp).toFixed(2)),
+            ph: Number((p.ph - prev.ph).toFixed(2)),
+            sal: Number((p.sal - prev.sal).toFixed(1))
+          };
+
+          p.h24.do = p.h24.do.slice(1).concat(p.do);
+          p.h24.temp = p.h24.temp.slice(1).concat(p.temp);
+          p.h24.ph = p.h24.ph.slice(1).concat(p.ph);
+          p.h24.sal = p.h24.sal.slice(1).concat(p.sal);
+        });
+
+        renderPondPills();
+        renderMetrics(true);
+        if (state.tab === 'riwayat') renderRiwayat();
+      }
+
+      // ---------- HD RETINA UNDERWATER PANORAMA ----------
+      const pano = { creatures: [], bubbles: [], ripples: [], particles: [], rain: [], wheelAngle: 0, lastTs: 0 };
+
+      function initCreatures(speciesKey) {
+        const isShrimp = speciesKey === 'vaname' || speciesKey === 'windu';
+        pano.creatures = Array.from({ length: 14 }, (_, i) => {
+          const dir = i % 2 === 0 ? 1 : -1;
+          const spd = isShrimp ? (18 + Math.random() * 14) : (26 + Math.random() * 18);
+          return {
+            species: speciesKey,
+            x: 28 + Math.random() * 310,
+            y: isShrimp ? (132 + Math.random() * 50) : (78 + Math.random() * 98),
+            vx: dir * spd,
+            vy: (Math.random() - 0.5) * 4,
+            baseSpeed: spd,
+            size: 0.82 + Math.random() * 0.34,
+            phase: Math.random() * Math.PI * 2,
+            fleeTimer: 0
+          };
+        });
+        pano.bubbles = Array.from({ length: 15 }, () => ({ x: 20 + Math.random() * 330, y: 66 + Math.random() * 124, r: 1.5 + Math.random() * 2.3, vy: 14 + Math.random() * 15 }));
+        pano.rain = Array.from({ length: 28 }, () => ({ x: Math.random() * 370, y: Math.random() * 58, len: 8 + Math.random() * 8, vy: 175 + Math.random() * 55 }));
+      }
+
+      function drawCreature(ctx, c, timeSec) {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        const facing = c.vx >= 0 ? 1 : -1;
+        ctx.scale(facing * c.size, c.size);
+        const wag = Math.sin(timeSec * (c.fleeTimer > 0 ? 18 : 7) + c.phase) * 2.4;
+
+        if (c.species === 'vaname' || c.species === 'windu') {
+          ctx.fillStyle = c.species === 'windu' ? '#254C62' : '#F6B8A3';
+          ctx.beginPath();
+          ctx.moveTo(-12, 2 + wag * 0.4);
+          ctx.quadraticCurveTo(-1, -4.5, 11, 1.5);
+          ctx.quadraticCurveTo(0, 5.5, -12, 2 + wag * 0.4);
+          ctx.fill();
+          if (c.species === 'windu') {
+            ctx.strokeStyle = '#F39173';
+            ctx.lineWidth = 1.4;
+            [-5, -1, 3, 7].forEach((bx) => { ctx.beginPath(); ctx.moveTo(bx, -1.5); ctx.lineTo(bx - 1, 3.5); ctx.stroke(); });
+          }
+          ctx.strokeStyle = 'rgba(255,255,255,0.78)';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(10, 1); ctx.quadraticCurveTo(17, -4, 23, -1);
+          ctx.moveTo(10, 2); ctx.quadraticCurveTo(16, 1, 21, 4);
+          ctx.stroke();
+          ctx.fillStyle = '#12344D';
+          ctx.beginPath(); ctx.arc(8.5, 0.5, 1.2, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillStyle = c.species === 'bandeng' ? '#8FBDD8' : '#4E9A88';
+          ctx.beginPath();
+          ctx.moveTo(-10, 0); ctx.lineTo(-17, -5 + wag); ctx.lineTo(-17, 5 + wag); ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = c.species === 'bandeng' ? '#D6ECF8' : '#7BC4B2';
+          ctx.beginPath(); ctx.ellipse(0, 0, 12, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#12344D';
+          ctx.beginPath(); ctx.arc(7.5, -1, 1.3, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function renderPanoramaFrame(ts) {
+        const canvas = $('pond-canvas');
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const { ctx, w: W, h: H } = setupRetinaCanvas(canvas, rect.width || 376, rect.height || 198);
+
+        const dt = pano.lastTs ? Math.min(0.05, (ts - pano.lastTs) / 1000) : 0.016;
+        pano.lastTs = ts;
+        const step = state.a11y.reduced ? 0 : dt;
+        const timeSec = ts / 1000;
+        const hr = getCurrentHourFloat();
+        const pond = state.ponds[state.pondId];
+
+        let skyTop = '#7EC4EE', skyBot = '#DFF1FC', isNight = false;
+        if (hr < 5.5 || hr >= 19) { skyTop = '#0F2940'; skyBot = '#224A6B'; isNight = true; }
+        else if (hr < 8) { skyTop = '#68B5E8'; skyBot = '#FDE5CB'; }
+        else if (hr >= 16.5 && hr < 19) { skyTop = '#4E7AA8'; skyBot = '#F4B18D'; }
+        if (state.weather === 'rain') { skyTop = '#4A6378'; skyBot = '#8BA1B2'; }
+
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, 56);
+        skyGrad.addColorStop(0, skyTop); skyGrad.addColorStop(1, skyBot);
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, W, 56);
+
+        if (isNight && state.weather !== 'rain') {
+          ctx.fillStyle = '#FFFFFF';
+          [[40,14],[95,22],[165,12],[240,19],[315,14],[345,28]].forEach(([sx, sy]) => {
+            ctx.beginPath(); ctx.arc(sx, sy, 1.2, 0, Math.PI * 2); ctx.fill();
+          });
+        } else if (state.weather !== 'rain') {
+          ctx.fillStyle = '#FDE68A';
+          ctx.beginPath(); ctx.arc(W - 44, 22, 10, 0, Math.PI * 2); ctx.fill();
+        }
+
+        if (state.weather === 'rain') {
+          ctx.strokeStyle = 'rgba(224, 242, 254, 0.78)';
+          ctx.lineWidth = 1.4;
+          pano.rain.forEach((r) => {
+            r.y += r.vy * step; r.x -= 28 * step;
+            if (r.y > 58) { r.y = -8; r.x = Math.random() * (W + 40); }
+            ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x - 3, r.y + r.len); ctx.stroke();
+          });
+        }
+
+        const waterGrad = ctx.createLinearGradient(0, 54, 0, H);
+        waterGrad.addColorStop(0, pond.quarantined ? '#4E7B8C' : '#4D96C2');
+        waterGrad.addColorStop(1, pond.quarantined ? '#1B3846' : '#12344D');
+        ctx.fillStyle = waterGrad;
+        ctx.fillRect(0, 54, W, H - 54);
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 10) {
+          const wy = 55 + Math.sin(x * 0.04 + timeSec * 2.2) * 2.1;
+          if (x === 0) ctx.moveTo(x, wy); else ctx.lineTo(x, wy);
+        }
+        ctx.stroke();
+
+        if (pond.devices.kincir) pano.wheelAngle += step * 5.2;
+        ctx.save();
+        ctx.translate(62, 54);
+        ctx.fillStyle = '#12344D';
+        ctx.fillRect(-16, -2, 32, 6);
+        ctx.rotate(pano.wheelAngle);
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2.3;
+        for (let i = 0; i < 4; i++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -11); ctx.stroke(); }
+        ctx.restore();
+
+        const buoyY = 53 + Math.sin(timeSec * 2.6) * 2.4;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.ellipse(W - 68, buoyY, 10, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#F39173';
+        ctx.beginPath(); ctx.arc(W - 68, buoyY - 5, 4, 0, Math.PI * 2); ctx.fill();
+
+        ctx.strokeStyle = 'rgba(25, 148, 112, 0.72)';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        [34, 76, 134, 212, 280, W - 36].forEach((gx, idx) => {
+          const sway = Math.sin(timeSec * 1.8 + idx) * 6;
+          ctx.beginPath();
+          ctx.moveTo(gx, H);
+          ctx.quadraticCurveTo(gx + sway, H - 20, gx + sway * 1.35, H - 34 - (idx % 2) * 10);
+          ctx.stroke();
+        });
+
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        pano.bubbles.forEach((b) => {
+          b.y -= b.vy * step;
+          if (b.y < 58) { b.y = H - 6; b.x = 20 + Math.random() * (W - 40); }
+          ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+        });
+
+        pano.creatures.forEach((c) => {
+          if (c.fleeTimer > 0) {
+            c.fleeTimer = Math.max(0, c.fleeTimer - step);
+            if (c.fleeTimer === 0) { c.vx = (c.vx >= 0 ? 1 : -1) * c.baseSpeed; c.vy *= 0.3; }
+          }
+          c.x += c.vx * step;
+          c.y += c.vy * step;
+          if (c.x < 16) { c.x = 16; c.vx = Math.abs(c.vx); }
+          if (c.x > W - 16) { c.x = W - 16; c.vx = -Math.abs(c.vx); }
+          if (c.y < 68) { c.y = 68; c.vy = Math.abs(c.vy); }
+          if (c.y > H - 14) { c.y = H - 14; c.vy = -Math.abs(c.vy); }
+          drawCreature(ctx, c, timeSec);
+        });
+
+        pano.ripples = pano.ripples.filter((rp) => rp.alpha > 0.02);
+        pano.ripples.forEach((rp) => {
+          rp.r += 48 * step; rp.alpha -= 1.3 * step;
+          ctx.strokeStyle = `rgba(255,255,255,${Math.max(0, rp.alpha)})`;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
+        });
+
+        pano.particles = pano.particles.filter((pt) => pt.alpha > 0.02);
+        pano.particles.forEach((pt) => {
+          pt.x += pt.vx * step; pt.y += pt.vy * step; pt.vy += 90 * step; pt.alpha -= 1.5 * step;
+          ctx.fillStyle = `rgba(224,242,254,${Math.max(0, pt.alpha)})`;
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
+        });
+
+        requestAnimationFrame(renderPanoramaFrame);
+      }
+
+      function handleCanvasTap(ev) {
+        const canvas = $('pond-canvas');
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = ev.clientX - rect.left;
+        const y = ev.clientY - rect.top;
+
+        pano.ripples.push({ x, y, r: 4, alpha: 0.9 });
+        for (let i = 0; i < 10; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 25 + Math.random() * 55;
+          pano.particles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 20, r: 1.5 + Math.random() * 2, alpha: 0.95 });
+        }
+        pano.creatures.forEach((c) => {
+          const dx = c.x - x, dy = c.y - y;
+          if (Math.hypot(dx, dy) < 115) {
+            c.vx = (dx >= 0 ? 1 : -1) * (c.baseSpeed * 3.1);
+            c.vy = (dy >= 0 ? 1 : -1) * (20 + Math.random() * 20);
+            c.fleeTimer = 1.1;
+          }
+        });
+      }
+
+      // ---------- HD RETINA MINI SPARKLINE ----------
+      function drawRetinaSparkline(canvasId, vals, isAlert) {
+        const canvas = $(canvasId);
+        if (!canvas) return;
+        const { ctx, w, h } = setupRetinaCanvas(canvas, 52, 22);
+        ctx.clearRect(0, 0, w, h);
+        const min = Math.min(...vals), max = Math.max(...vals);
+        const span = max - min || 0.2;
+        ctx.beginPath();
+        vals.forEach((v, i) => {
+          const x = (i / (vals.length - 1)) * (w - 4) + 2;
+          const y = h - ((v - min) / span) * (h - 6) - 3;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = isAlert ? '#D44545' : '#3C88C9';
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+      }
+
+      // ---------- RENDERING BERANDA ----------
+      function renderPondPills() {
+        setHTML('pond-pills', Object.values(state.ponds).map((p) => {
+          const st = getPondStatus(p);
+          return `
+            <button class="pond-pill ${p.id === state.pondId ? 'active' : ''}" onclick="Tirtara.selectPond('${p.id}')">
+              <span class="status-dot ${st.dot}"></span>
+              <span>${p.id} · ${p.species}</span>
+              ${p.quarantined ? '<span class="pill-q">KARANTINA</span>' : ''}
+            </button>
+          `;
+        }).join(''));
+      }
+
+      function renderBeranda() {
+        const pond = state.ponds[state.pondId];
+        setText('header-greeting', `Halo, ${state.userName}`);
+        setText('pano-pond-chip', `${pond.name} · ${pond.species} (DOC ${pond.doc})`);
+        setText('pano-weather-chip', state.weather === 'rain' ? 'Hujan Deras' : (state.weather === 'heat' ? 'Siang Terik' : 'Cerah'));
+        const qb = $('pano-q-badge');
+        if (qb) qb.classList.toggle('show', pond.quarantined);
+
+        renderPondPills();
+        renderCareCard();
+        renderMetrics(false);
+        renderScreeningCard();
+        renderDevices();
+      }
+
+      function renderCareCard() {
+        const card = $('care-card');
+        if (!card) return;
+        const pond = state.ponds[state.pondId];
+        const sug = state.careSuggestion;
+        if (!sug) {
+          card.className = 'card';
+          card.innerHTML = `
+            <div class="card-head">
+              <div>
+                <h3 class="card-title font-display">Saran Perawatan Air</h3>
+                <p class="card-sub">Kualitas air ${pond.name} (${pond.species}) berada di rentang aman. Belum ada tindakan mendesak.</p>
+              </div>
+              <span class="badge badge-ok">Stabil</span>
+            </div>
+          `;
+          return;
+        }
+        card.className = 'card coral-alert';
+        card.innerHTML = `
+          <div>
+            <span class="badge badge-crit" style="margin-bottom:5px;">Menunggu Persetujuan Anda</span>
+            <h3 class="card-title font-display">${sug.title}</h3>
+          </div>
+          <p class="card-sub" style="color:var(--marine);">${sug.diagnosis}</p>
+          ${sug.sliderLabel ? `
+            <div class="slider-box">
+              <div class="slider-top">
+                <span>${sug.sliderLabel}</span>
+                <span id="care-slider-val" class="tabular-nums">${sug.sliderVal}${sug.sliderUnit}</span>
+              </div>
+              <input type="range" min="${sug.sliderMin}" max="${sug.sliderMax}" value="${sug.sliderVal}" oninput="Tirtara.updateCareSlider(this.value)" />
+            </div>
+          ` : ''}
+          <button class="btn btn-coral btn-full" onclick="Tirtara.requestCareApproval()">Setujui &amp; Jalankan Perawatan</button>
+        `;
+      }
+
+      function renderMetrics(withFlash) {
+        const pond = state.ponds[state.pondId];
+        const simple = state.a11y.simple;
+        setText('metrics-heading', simple ? 'Kondisi Air Saat Ini' : 'Parameter Air Langsung');
+
+        const fmtDelta = (d, u) => {
+          if (d > 0.005) return { txt: `▲ +${d}${u}`, cls: 'delta-up' };
+          if (d < -0.005) return { txt: `▼ ${d}${u}`, cls: 'delta-down' };
+          return { txt: '• Stabil', cls: 'delta-flat' };
+        };
+
+        const items = [
+          { k: 'do', label: simple ? 'Napas Air (Oksigen)' : 'Oksigen (DO)', val: `${pond.do.toFixed(2).replace('.', ',')} mg/L`, d: fmtDelta(pond.deltas.do, ''), st: evalMetric(pond, 'do', pond.do), spark: pond.h24.do, ideal: pond.limits.do.label },
+          { k: 'temp', label: 'Suhu Air', val: `${pond.temp.toFixed(2).replace('.', ',')} °C`, d: fmtDelta(pond.deltas.temp, '°C'), st: evalMetric(pond, 'temp', pond.temp), spark: pond.h24.temp, ideal: pond.limits.temp.label },
+          { k: 'ph', label: simple ? 'Keasaman Air' : 'pH Air', val: pond.ph.toFixed(2).replace('.', ','), d: fmtDelta(pond.deltas.ph, ''), st: evalMetric(pond, 'ph', pond.ph), spark: pond.h24.ph, ideal: pond.limits.ph.label },
+          { k: 'sal', label: simple ? 'Kadar Garam' : 'Salinitas', val: `${pond.sal.toFixed(1).replace('.', ',')} ppt`, d: fmtDelta(pond.deltas.sal, ''), st: evalMetric(pond, 'sal', pond.sal), spark: pond.h24.sal, ideal: pond.limits.sal.label }
+        ];
+
+        setHTML('metrics-grid', items.map((m) => `
+          <button id="mcard-${m.k}" class="metric-card ${m.st.card} ${withFlash ? 'flash' : ''}" onclick="Tirtara.openMetricTrend('${m.k}')">
+            <div class="metric-top">
+              <span class="metric-label">${m.label}</span>
+              <span class="badge ${m.st.badge}">${m.st.label}</span>
+            </div>
+            <div class="metric-mid">
+              <span class="metric-val tabular-nums">${m.val}</span>
+              <canvas id="spark-${m.k}" class="metric-spark"></canvas>
+            </div>
+            <div class="metric-ideal">${m.ideal}</div>
+            <div class="metric-delta tabular-nums ${m.d.cls}">${m.d.txt}</div>
+          </button>
+        `).join(''));
+
+        items.forEach((m) => drawRetinaSparkline(`spark-${m.k}`, m.spark, m.st.level !== 'ok'));
+        if (withFlash) {
+          setTimeout(() => {
+            ['do', 'temp', 'ph', 'sal'].forEach((k) => { const el = $('mcard-' + k); if (el) el.classList.remove('flash'); });
+          }, 300);
+        }
+      }
+
+      function renderScreeningCard() {
+        const pond = state.ponds[state.pondId];
+        const card = $('screening-card');
+        if (!card) return;
+        card.className = pond.quarantined ? 'card quarantine-card' : 'card';
+        card.innerHTML = `
+          <div class="card-head">
+            <div>
+              <h3 class="card-title font-display">Skrining Gejala Cepat (2 Menit)</h3>
+              <p class="card-sub">${pond.quarantined ? 'Mode Karantina Aktif: Pompa sirkulasi dikunci & pakan dijeda.' : 'Cek tanda klinis & nafsu makan untuk deteksi dini stres atau virus.'}</p>
+            </div>
+            <span class="badge ${pond.quarantined ? 'badge-crit' : 'badge-blue'}">${pond.quarantined ? 'Karantina' : 'Siaga'}</span>
+          </div>
+          <button class="btn ${pond.quarantined ? 'btn-danger' : 'btn-soft'} btn-full" onclick="Tirtara.openScreeningModal()">
+            ${pond.quarantined ? 'Kelola Mode Karantina & Skrining' : 'Mulai Skrining Gejala'}
+          </button>
+        `;
+      }
+
+      function renderDevices() {
+        const pond = state.ponds[state.pondId];
+        const devs = [
+          { key: 'kincir', name: 'Kincir Air (Aerator)', on: pond.devices.kincir, locked: false },
+          { key: 'pakan', name: 'Pakan Otomatis', on: pond.devices.pakan, locked: false },
+          { key: 'sirkulasi', name: 'Pompa Sirkulasi Air', on: pond.devices.sirkulasi, locked: pond.quarantined },
+          { key: 'phPump', name: 'Pompa Penyeimbang pH & Probiotik', on: pond.devices.phPump, locked: false }
+        ];
+        setHTML('devices-grid', devs.map((d) => `
+          <button class="device-card ${d.locked ? 'locked' : (d.on ? 'on' : '')}" onclick="Tirtara.requestDeviceToggle('${d.key}', '${d.name}')">
+            <div class="device-name">${d.name}</div>
+            <div class="device-state">${d.locked ? 'Terkunci (Karantina)' : (d.on ? '● Aktif' : '○ Mati')}</div>
+          </button>
+        `).join(''));
+      }
+
+      // ---------- HD RETINA RIWAYAT LINE CHART ----------
+      function renderRiwayat() {
+        const pond = state.ponds[state.pondId];
+        setText('riwayat-title', `Tren Air · ${pond.name}`);
+        setText('riwayat-sub', `${pond.species} · Zona hijau batas aman`);
+
+        ['h24', 'd7'].forEach((tf) => { const b = $('tf-' + tf); if (b) b.classList.toggle('active', state.chartTf === tf); });
+        ['do', 'temp', 'ph', 'sal'].forEach((m) => { const b = $('cm-' + m); if (b) b.classList.toggle('active', state.chartMetric === m); });
+
+        const vals = pond[state.chartTf][state.chartMetric];
+        const lim = pond.limits[state.chartMetric];
+        const labels = state.chartTf === 'h24' ? ['-18j', '-15j', '-12j', '-9j', '-6j', '-3j', 'Kini'] : ['H-6', 'H-5', 'H-4', 'H-3', 'H-2', 'Kmrin', 'Kini'];
+        const units = { do: ' mg/L', temp: ' °C', ph: '', sal: ' ppt' };
+        const ranges = { do: [2.5, 7.5], temp: [23, 35], ph: [5.5, 9.5], sal: [5, 35] };
+        const [yMin, yMax] = ranges[state.chartMetric];
+
+        const idx = Math.max(0, Math.min(vals.length - 1, state.chartPointIdx));
+        const selVal = vals[idx];
+        const selEval = evalMetric(pond, state.chartMetric, selVal);
+
+        setText('chart-pt-label', `${labels[idx]} · ${lim.label}`);
+        setText('chart-pt-val', `${selVal.toFixed(state.chartMetric === 'sal' ? 1 : 2).replace('.', ',')}${units[state.chartMetric]}`);
+        const pb = $('chart-pt-badge');
+        if (pb) { pb.textContent = selEval.label; pb.className = `badge ${selEval.badge}`; }
+
+        const latestEval = evalMetric(pond, state.chartMetric, vals[vals.length - 1]);
+        setText('chart-summary', latestEval.level === 'ok'
+          ? `Kondisi ${state.chartMetric.toUpperCase()} di ${pond.name} stabil di zona aman ${pond.species} (${lim.label}).`
+          : `Perhatian: ${state.chartMetric.toUpperCase()} keluar dari batas ideal ${pond.species} (${lim.label}).`
+        );
+
+        const canvas = $('riwayat-chart-canvas');
+        if (canvas) {
+          const rect = canvas.getBoundingClientRect();
+          const { ctx, w, h } = setupRetinaCanvas(canvas, rect.width || 332, 162);
+          ctx.clearRect(0, 0, w, h);
+
+          const pL = 32, pR = 14, pT = 16, pB = 24;
+          const xPos = (i) => pL + (i / (vals.length - 1)) * (w - pL - pR);
+          const yPos = (v) => pT + ((yMax - v) / (yMax - yMin)) * (h - pT - pB);
+
+          const sy1 = Math.max(pT, yPos(lim.max));
+          const sy2 = Math.min(h - pB, yPos(lim.min));
+          ctx.fillStyle = 'rgba(25, 148, 112, 0.12)';
+          ctx.fillRect(pL, sy1, w - pL - pR, Math.max(4, sy2 - sy1));
+
+          ctx.strokeStyle = '#E0ECF5';
+          ctx.lineWidth = 1;
+          ctx.fillStyle = '#5A768C';
+          ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'right';
+          for (let g = 0; g <= 3; g++) {
+            const gv = yMin + (g / 3) * (yMax - yMin);
+            const gy = yPos(gv);
+            ctx.beginPath(); ctx.moveTo(pL, gy); ctx.lineTo(w - pR, gy); ctx.stroke();
+            ctx.fillText(gv.toFixed(1), pL - 6, gy + 3);
+          }
+
+          ctx.beginPath();
+          vals.forEach((v, i) => {
+            const cx = xPos(i), cy = yPos(v);
+            if (i === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+          });
+          ctx.strokeStyle = latestEval.level === 'ok' ? '#3C88C9' : '#D44545';
+          ctx.lineWidth = 2.6;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+
+          state.chartHitPoints = [];
+          ctx.textAlign = 'center';
+          vals.forEach((v, i) => {
+            const cx = xPos(i), cy = yPos(v);
+            state.chartHitPoints.push({ x: cx, y: cy, idx: i });
+            const active = i === idx;
+            ctx.beginPath();
+            ctx.arc(cx, cy, active ? 5.5 : 3.8, 0, Math.PI * 2);
+            ctx.fillStyle = active ? '#F39173' : '#FFFFFF';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#12344D';
+            ctx.stroke();
+
+            ctx.fillStyle = active ? '#12344D' : '#5A768C';
+            ctx.font = active ? '700 10px "Plus Jakarta Sans", sans-serif' : '600 9.5px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(labels[i], cx, h - 6);
+          });
+        }
+
+        setText('history-count', `${state.history.length} Catatan`);
+        setHTML('history-list', state.history.map((h) => `
+          <div class="history-item ${h.quar ? 'quar' : ''}">
+            <div class="history-meta"><span>${h.time}</span><span>${h.by}</span></div>
+            <div class="history-title">${h.title}</div>
+            <div class="history-desc">${h.pond} — ${h.desc}</div>
+          </div>
+        `).join(''));
+      }
+
+      function handleChartTap(ev) {
+        const canvas = $('riwayat-chart-canvas');
+        if (!canvas || state.chartHitPoints.length === 0) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = ev.clientX - rect.left;
+        let nearest = 0, minDist = 9999;
+        state.chartHitPoints.forEach((pt) => {
+          const d = Math.abs(pt.x - x);
+          if (d < minDist) { minDist = d; nearest = pt.idx; }
+        });
+        state.chartPointIdx = nearest;
+        renderRiwayat();
+      }
+
+      // ---------- TAB 3: LOKASI ----------
+      function renderLokasi() {
+        setText('site-supply-desc', SITES[state.siteKey].supply);
+        const sSed = $('site-sedati'), sMan = $('site-manyar');
+        if (sSed) sSed.classList.toggle('active', state.siteKey === 'sedati');
+        if (sMan) sMan.classList.toggle('active', state.siteKey === 'manyar');
+
+        const { A1, A2, B1, C1 } = state.ponds;
+        const flowOn = !state.inletClosed;
+        const gateCol = state.inletClosed ? '#D44545' : '#199470';
+        const midCol = state.inletClosed ? '#94A3B8' : '#3C88C9';
+
+        const plots = [
+          { p: A1, x: 24, y: 58, w: 134, h: 82, side: 'left' },
+          { p: A2, x: 202, y: 58, w: 134, h: 82, side: 'right' },
+          { p: B1, x: 24, y: 154, w: 134, h: 82, side: 'left' },
+          { p: C1, x: 202, y: 154, w: 134, h: 82, side: 'right' }
+        ];
+
+        const pipesSVG = plots.map(({ p, x, y, w, h, side }) => {
+          const by = y + 32;
+          const x1 = side === 'left' ? 172 : 188;
+          const x2 = side === 'left' ? x + w : x;
+          const locked = state.inletClosed || p.quarantined;
+          const pCol = p.quarantined ? '#D44545' : (state.inletClosed ? '#94A3B8' : '#2B6CB0');
+          const oy = y + h - 20;
+          const ox1 = side === 'left' ? x : x + w;
+          const ox2 = side === 'left' ? 14 : 346;
+          return `
+            <line x1="${x1}" y1="${by}" x2="${x2}" y2="${by}" stroke="${pCol}" stroke-width="6"/>
+            ${!locked ? `<line x1="${x1}" y1="${by}" x2="${x2}" y2="${by}" stroke="#E0F2FE" stroke-width="2" class="water-flow"/>` : ''}
+            <line x1="${ox1}" y1="${oy}" x2="${ox2}" y2="${oy}" stroke="${p.quarantined ? '#D44545' : '#68B5E8'}" stroke-width="5"/>
+          `;
+        }).join('');
+
+        const pondsSVG = plots.map(({ p, x, y, w, h }) => {
+          const st = getPondStatus(p);
+          const isSel = p.id === state.pondId && !state.mapSelectedSymbol;
+          const fill = p.quarantined ? '#FBC6B5' : (st.label !== 'Aman' ? '#FAD9CE' : '#7BC1EE');
+          const stroke = p.quarantined ? '#D44545' : (isSel ? '#12344D' : '#3C88C9');
+          return `
+            <g onclick="Tirtara.selectMapPond('${p.id}')" style="cursor:pointer;">
+              <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="${isSel || p.quarantined ? 2.8 : 1.6}"/>
+              <rect x="${x + 10}" y="${y + h - 22}" width="72" height="15" rx="7.5" fill="#FFFFFF" opacity="0.92"/>
+            </g>
+          `;
+        }).join('');
+
+        const labelsSVG = plots.map(({ p, x, y, h }) => `
+          <text x="${x + 10}" y="${y + 18}" font-size="11" font-weight="800" fill="#12344D" pointer-events="none">${p.name}</text>
+          <text x="${x + 10}" y="${y + 31}" font-size="9" font-weight="600" fill="#12344D" pointer-events="none">${p.species}</text>
+          <text x="${x + 46}" y="${y + h - 11.5}" text-anchor="middle" font-size="8.5" font-weight="800" fill="${p.quarantined ? '#D44545' : '#12344D'}" pointer-events="none">${p.quarantined ? 'KARANTINA' : 'DO ' + p.do.toFixed(1)}</text>
+        `).join('');
+
+        const symbolsSVG = plots.map(({ p, x, y, w, h }) => {
+          const sx = x + w - 18, sy = y + 18;
+          const ax = x + w - 24, ay = y + h - 18;
+          const sSel = state.mapSelectedSymbol === `sensor-${p.id}`;
+          const aSel = state.mapSelectedSymbol === `aerator-${p.id}`;
+          return `
+            <g onclick="Tirtara.selectMapSymbol(event, 'sensor', '${p.id}')" style="cursor:pointer;">
+              <circle cx="${sx}" cy="${sy}" r="18" fill="transparent"/>
+              ${sSel ? `<circle cx="${sx}" cy="${sy}" r="11" fill="none" stroke="#F39173" stroke-width="2.4" class="map-ripple"/>` : ''}
+              <circle cx="${sx}" cy="${sy}" r="6" fill="#F39173" stroke="#12344D" stroke-width="1.7"/>
+            </g>
+            <g onclick="Tirtara.selectMapSymbol(event, 'aerator', '${p.id}')" style="cursor:pointer;">
+              <circle cx="${ax}" cy="${ay}" r="18" fill="transparent"/>
+              ${aSel ? `<circle cx="${ax}" cy="${ay}" r="11" fill="none" stroke="#F39173" stroke-width="2.4" class="map-ripple"/>` : ''}
+              <circle cx="${ax}" cy="${ay}" r="7" fill="${p.devices.kincir ? '#199470' : '#64748B'}" stroke="#FFFFFF" stroke-width="1.6"/>
+              <path d="M${ax - 4} ${ay} H${ax + 4} M${ax} ${ay - 4} V${ay + 4}" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+          `;
+        }).join('');
+
+        const inletSel = state.mapSelectedSymbol === 'inlet';
+        const radarSel = state.mapSelectedSymbol === 'radar';
+
+        setHTML('aerial-map-box', `
+          <svg viewBox="0 0 360 282" width="100%" style="display:block;user-select:none;">
+            <g>
+              <rect width="360" height="282" fill="#E8F2EE"/>
+              <rect x="0" y="6" width="360" height="24" fill="#3C88C9"/>
+              <line x1="8" y1="18" x2="352" y2="18" stroke="#A8D8F8" stroke-width="2" class="water-flow"/>
+              <rect x="172" y="30" width="16" height="218" fill="${midCol}"/>
+              ${flowOn ? '<line x1="180" y1="36" x2="180" y2="240" stroke="#E0F2FE" stroke-width="2" class="water-flow"/>' : ''}
+              <rect x="6" y="54" width="10" height="202" rx="4" fill="#8CCAF0" opacity="0.8"/>
+              <rect x="344" y="54" width="10" height="202" rx="4" fill="#8CCAF0" opacity="0.8"/>
+              <rect x="6" y="252" width="348" height="22" rx="6" fill="#68B5E8"/>
+              ${pipesSVG}
+            </g>
+            <g>${pondsSVG}</g>
+            <g pointer-events="none">
+              <text x="12" y="21" font-size="9" font-weight="700" fill="#FFFFFF">Sungai / Saluran Pasok Utama →</text>
+              <text x="180" y="146" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF" transform="rotate(-90 180 146)">${flowOn ? 'Parit Pasok Tengah' : 'Aliran Ditutup'}</text>
+              <text x="180" y="266" text-anchor="middle" font-size="8.5" font-weight="700" fill="#12344D">← Saluran Pembuangan (Outlet) →</text>
+              ${labelsSVG}
+            </g>
+            <g>
+              <g onclick="Tirtara.selectMapSymbol(event, 'inlet', 'A1')" style="cursor:pointer;">
+                <circle cx="180" cy="38" r="20" fill="transparent"/>
+                ${inletSel ? '<rect x="150" y="26" width="60" height="24" rx="8" fill="none" stroke="#F39173" stroke-width="2.4"/>' : ''}
+                <rect x="154" y="30" width="52" height="16" rx="5" fill="${gateCol}" stroke="#FFFFFF" stroke-width="1.6"/>
+                <text x="180" y="40.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF" pointer-events="none">${state.inletClosed ? 'INLET TUTUP' : 'INLET BUKA'}</text>
+              </g>
+              <g onclick="Tirtara.selectMapSymbol(event, 'radar', 'A1')" style="cursor:pointer;">
+                <circle cx="326" cy="18" r="20" fill="transparent"/>
+                ${(radarSel || state.radarAlert) ? '<circle cx="326" cy="18" r="10" fill="none" stroke="#F39173" stroke-width="2.2" class="map-ripple"/>' : ''}
+                <circle cx="326" cy="18" r="6" fill="${state.radarAlert ? '#D44545' : '#199470'}" stroke="#FFFFFF" stroke-width="1.8"/>
+              </g>
+              ${symbolsSVG}
+            </g>
+          </svg>
+        `);
+
+        setHTML('map-legend-row', `
+          <div class="legend-chip" onclick="Tirtara.selectMapSymbol(event, 'sensor', '${state.pondId}')">
+            <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="#F39173" stroke="#12344D" stroke-width="1.6"/></svg>
+            <span>Pelampung Sensor</span>
+          </div>
+          <div class="legend-chip" onclick="Tirtara.selectMapSymbol(event, 'aerator', '${state.pondId}')">
+            <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5" fill="#199470"/><path d="M4.5 7H9.5M7 4.5V9.5" stroke="#FFF" stroke-width="1.4"/></svg>
+            <span>Kincir Air</span>
+          </div>
+          <div class="legend-chip" onclick="Tirtara.selectMapSymbol(event, 'inlet', 'A1')">
+            <svg width="14" height="14" viewBox="0 0 14 14"><rect x="1.5" y="3.5" width="11" height="7" rx="2.5" fill="${gateCol}"/></svg>
+            <span>Pintu Air Masuk</span>
+          </div>
+          <div class="legend-chip" onclick="Tirtara.selectMapSymbol(event, 'radar', 'A1')">
+            <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="${state.radarAlert ? '#D44545' : '#199470'}"/></svg>
+            <span>Radar Wilayah</span>
+          </div>
+        `);
+
+        if (state.mapSelectedInfo) {
+          const info = state.mapSelectedInfo;
+          setHTML('map-detail-card', `
+            <div class="card-head">
+              <div>
+                <div style="font-size:10px;font-weight:800;color:var(--cerulean);text-transform:uppercase;">Detail Simbol Terpilih</div>
+                <h3 class="card-title font-display">${info.title}</h3>
+                <p class="card-sub">${info.sub}</p>
+              </div>
+              <span class="badge ${info.badgeCls}">${info.badgeText}</span>
+            </div>
+            <p class="card-sub" style="color:var(--marine);">${info.desc}</p>
+            <div style="display:flex;gap:8px;">
+              ${info.actionBtn || ''}
+              <button class="btn btn-outline" style="flex:1;" onclick="Tirtara.clearMapSelection()">Tutup</button>
+            </div>
+          `);
+        } else {
+          const sel = state.ponds[state.pondId];
+          const st = getPondStatus(sel);
+          setHTML('map-detail-card', `
+            <div class="card-head">
+              <div>
+                <h3 class="card-title font-display">${sel.name} · ${sel.species}</h3>
+                <p class="card-sub tabular-nums">DO ${sel.do.toFixed(1)} mg/L · Suhu ${sel.temp.toFixed(1)}°C · pH ${sel.ph.toFixed(1)} · Salinitas ${sel.sal.toFixed(1)} ppt</p>
+              </div>
+              <span class="badge ${st.badge}">${st.label}</span>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="Tirtara.switchTab('beranda')">Buka Pantauan Kolam →</button>
+          `);
+        }
+
+        const rc = $('radar-card');
+        if (rc) {
+          rc.className = state.radarAlert ? 'card coral-alert' : 'card';
+          rc.innerHTML = `
+            <div class="card-head">
+              <div>
+                <h3 class="card-title font-display">Radar Biosekuriti Wilayah</h3>
+                <p class="card-sub">Radius 5 km · 100% Anonim · ${SITES[state.siteKey].name}</p>
+              </div>
+              <span class="badge ${state.radarAlert ? 'badge-crit' : 'badge-ok'}">${state.radarAlert ? 'Waspada' : 'Kondusif'}</span>
+            </div>
+            <p class="card-sub" style="color:var(--marine);">${state.radarAlert ? state.radarAlert.detail : 'Tidak ada laporan gejala wabah dalam 7 hari terakhir di radius 5 km.'}</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn ${state.inletClosed ? 'btn-primary' : 'btn-coral'}" style="flex:1;" onclick="Tirtara.requestInletToggle()">
+                ${state.inletClosed ? 'Buka Pintu Air Masuk' : 'Tutup Pintu Air Masuk'}
+              </button>
+              <button class="btn btn-outline" style="flex:1;" onclick="Tirtara.sendAnonymousAlert()">Kirim Peringatan Anonim</button>
+            </div>
+          `;
+        }
+      }
+
+      // ---------- GATED 3-STEP SCREENING ----------
+      function renderScreeningModal() {
+        const pond = state.ponds[state.pondId];
+        const scr = state.screening;
+        setText('scr-pond-sub', `${pond.name} · ${pond.species}`);
+
+        $('scr-step-input').style.display = scr.step === 'input' ? 'flex' : 'none';
+        $('scr-step-loading').style.display = scr.step === 'loading' ? 'flex' : 'none';
+        $('scr-step-result').style.display = scr.step === 'result' ? 'flex' : 'none';
+
+        if (scr.step === 'input') {
+          setHTML('scr-symptoms-list', SYMPTOMS_LIST.map((label, i) => `
+            <label class="check-item">
+              <input type="checkbox" ${scr.checkedSymptoms.includes(label) ? 'checked' : ''} onchange="Tirtara.toggleSymptom(${i})" />
+              <span>${label}</span>
+            </label>
+          `).join(''));
+
+          setHTML('scr-mort-grid', MORTALITY_OPTS.map((m) => `
+            <button type="button" class="mort-pill ${scr.mortality === m.id ? 'active' : ''}" onclick="Tirtara.selectMortality('${m.id}')">${m.label}</button>
+          `).join(''));
+
+          $('scr-doc-slider').value = pond.doc;
+          setText('scr-doc-val', `${pond.doc} Hari`);
+
+          if (scr.photoTakenAt) {
+            setText('scr-photo-status', `Tersimpan · ${scr.photoTakenAt}`);
+            setHTML('scr-photo-preview', `
+              <div style="display:flex;align-items:center;gap:10px;background:#EAF4FC;border:1px dashed #3C88C9;border-radius:12px;padding:8px 10px;">
+                <div style="width:36px;height:36px;flex-shrink:0;">${renderTirtaraLogoSVG(36, '')}</div>
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:var(--marine);">Sampel Anco · ${pond.name}</div>
+                  <div class="card-sub tabular-nums">${scr.photoTakenAt} · DOC ${pond.doc} Hari</div>
+                </div>
+              </div>
+            `);
+          } else {
+            setText('scr-photo-status', 'Belum diambil');
+            setHTML('scr-photo-preview', '');
+          }
+
+          $('scr-analyze-btn').disabled = !(scr.checkedSymptoms.length > 0 || scr.mortality !== null);
+        }
+
+        if (scr.step === 'result' && scr.lastResult) {
+          const r = scr.lastResult;
+          setHTML('scr-result-box', `
+            <div class="card-head">
+              <div>
+                <div style="font-size:10px;font-weight:800;color:var(--slate);text-transform:uppercase;">Hasil Evaluasi</div>
+                <div class="card-title font-display" style="margin-top:2px;">${r.title}</div>
+              </div>
+              <span class="badge ${r.badgeCls}">${r.badgeText}</span>
+            </div>
+            <p class="card-sub" style="color:var(--marine);">${r.summary}</p>
+            <p class="card-sub" style="font-weight:700;">Saran: ${r.advice}</p>
+          `);
+
+          const db = $('scr-decision-box');
+          if (r.level === 'high') {
+            db.style.display = 'flex';
+            db.innerHTML = `<div class="card-title" style="font-size:12px;">Panduan Keputusan: Tahan &amp; Stabilkan vs. Panen Dini</div><p class="card-sub" style="color:var(--marine);">${r.guide}</p>`;
+          } else {
+            db.style.display = 'none';
+          }
+          $('scr-quar-btn').textContent = pond.quarantined ? 'Nonaktifkan Mode Karantina Kolam' : 'Aktifkan Mode Karantina Kolam';
+        }
+      }
+
+      // ---------- HELPERS ----------
+      function openPinModal(desc, fn) {
+        state.pendingAction = fn;
+        setText('pin-action-desc', desc);
+        $('pin-input').value = '1234';
+        $('pin-modal').classList.add('open');
+      }
+
+      function addHistory(pondLabel, title, desc, quar) {
+        state.history.unshift({ time: `Hari ini, ${getFormattedTime(false)}`, pond: pondLabel, by: state.userName, title, desc, quar: !!quar });
+      }
+
+      let toastTimer = null;
+      function showToast(msg, type) {
+        const t = $('app-toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.className = `toast show ${type || ''}`;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2700);
+      }
+
+      function renderAll() {
+        renderBeranda();
+        renderRiwayat();
+        renderLokasi();
+      }
+
+      // ---------- PUBLIC API ----------
+      window.Tirtara = {
+        skipSplash() { clearTimeout(splashTimer); const el = $('splash-screen'); if (el) el.classList.add('fade-out'); },
+        replaySplash() { this.closeMobileDemo(); playSplash(); },
+
+        switchTab(tab) {
+          state.tab = tab;
+          ['beranda', 'riwayat', 'lokasi', 'akun'].forEach((t) => {
+            const p = $('tab-' + t), b = $('nav-' + t);
+            if (p) p.classList.toggle('active', t === tab);
+            if (b) b.classList.toggle('active', t === tab);
+          });
+          if (tab === 'riwayat') renderRiwayat();
+          if (tab === 'lokasi') renderLokasi();
+          const pb = $('phone-body');
+          if (pb) pb.scrollTop = 0;
+        },
+
+        selectPond(id) {
+          state.pondId = id;
+          state.mapSelectedSymbol = null;
+          state.mapSelectedInfo = null;
+          initCreatures(state.ponds[id].speciesKey);
+          renderAll();
+        },
+
+        openMetricTrend(m) { state.chartMetric = m; state.chartPointIdx = 6; this.switchTab('riwayat'); },
+        setChartMetric(m) { state.chartMetric = m; state.chartPointIdx = 6; renderRiwayat(); },
+        setTimeframe(tf) { state.chartTf = tf; state.chartPointIdx = 6; renderRiwayat(); },
+
+        updateCareSlider(val) {
+          if (!state.careSuggestion) return;
+          state.careSuggestion.sliderVal = Number(val);
+          setText('care-slider-val', `${val}${state.careSuggestion.sliderUnit}`);
+        },
+
+        requestCareApproval() {
+          const sug = state.careSuggestion;
+          if (!sug) return;
+          const pond = state.ponds[sug.pondId];
+          openPinModal(`Setujui "${sug.title}" untuk ${pond.name}?`, () => {
+            if (sug.type === 'hujan') { pond.devices.kincir = true; pond.devices.pakan = false; }
+            if (sug.type === 'panas') { if (!pond.quarantined) pond.devices.sirkulasi = true; pond.devices.kincir = true; }
+            if (sug.type === 'asam') { pond.devices.phPump = true; }
+            if (sug.type === 'wabah') { pond.devices.kincir = true; pond.devices.pakan = false; }
+            state.weather = 'clear';
+            state.scenario = 'normal';
+            addHistory(`${pond.name} · ${pond.species}`, sug.title, 'Disetujui & dijalankan oleh pengelola.', false);
+            state.careSuggestion = null;
+            renderAll();
+            showToast('Perawatan air disetujui & mulai berjalan.', 'ok');
+          });
+        },
+
+        requestDeviceToggle(key, name) {
+          const pond = state.ponds[state.pondId];
+          if (key === 'sirkulasi' && pond.quarantined) {
+            showToast('Pompa Sirkulasi dikunci selama Mode Karantina.', 'warn');
+            return;
+          }
+          const next = !pond.devices[key];
+          openPinModal(`${next ? 'Nyalakan' : 'Matikan'} ${name} di ${pond.name}?`, () => {
+            pond.devices[key] = next;
+            addHistory(`${pond.name} · ${pond.species}`, `${name} ${next ? 'Dinyalakan' : 'Dimatikan'}`, 'Perubahan perangkat dikonfirmasi.', false);
+            renderAll();
+            showToast(`${name} berhasil ${next ? 'dinyalakan' : 'dimatikan'}.`, 'ok');
+          });
+        },
+
+        openScreeningModal() {
+          state.screening = { step: 'input', checkedSymptoms: [], mortality: null, photoTakenAt: null, lastResult: null };
+          renderScreeningModal();
+          const m = $('screening-modal');
+          if (m) m.classList.add('open');
+        },
+        closeScreeningModal() { const m = $('screening-modal'); if (m) m.classList.remove('open'); },
+        toggleSymptom(i) {
+          const label = SYMPTOMS_LIST[i];
+          const arr = state.screening.checkedSymptoms;
+          const idx = arr.indexOf(label);
+          if (idx >= 0) arr.splice(idx, 1); else arr.push(label);
+          renderScreeningModal();
+        },
+        selectMortality(id) { state.screening.mortality = id; renderScreeningModal(); },
+        onDocSliderChange(v) { state.ponds[state.pondId].doc = Number(v); setText('scr-doc-val', `${v} Hari`); },
+        captureAncoPhoto() { state.screening.photoTakenAt = getFormattedTime(true); renderScreeningModal(); showToast('Foto sampel anco tersimpan.', 'ok'); },
+
+        submitScreening() {
+          const scr = state.screening;
+          scr.step = 'loading';
+          renderScreeningModal();
+          setTimeout(() => {
+            const pond = state.ponds[state.pondId];
+            const sym = scr.checkedSymptoms.length;
+            const mort = MORTALITY_OPTS.find((m) => m.id === scr.mortality) || { label: '0 ekor/hari', score: 0 };
+            const score = sym * 2 + mort.score * 2 + (getPondStatus(pond).label !== 'Aman' ? 1 : 0);
+
+            let level = 'low', title = 'Risiko Rendah (Kondisi Terkendali)', badgeText = 'Risiko Rendah', badgeCls = 'badge-ok';
+            let summary = `${sym} gejala teramati dengan kematian ${mort.label} pada ${pond.name}.`;
+            let advice = 'Lanjutkan pemantauan air rutin dan cek anco pagi & sore.';
+            let guide = '';
+
+            if (score >= 7 || mort.score >= 3 || sym >= 3) {
+              level = 'high'; title = 'Risiko Tinggi — Indikasi Stres Akut / Virus'; badgeText = 'Risiko Tinggi'; badgeCls = 'badge-crit';
+              summary = `Terdeteksi ${sym} gejala klinis dengan kematian ${mort.label} (DOC ${pond.doc} hari).`;
+              advice = 'Segera kunci sirkulasi air (Mode Karantina), hentikan pakan, dan uji sampel laboratorium.';
+              guide = pond.doc >= 65
+                ? `DOC ${pond.doc} hari (≥65 hari): pertimbangkan Panen Dini (Emergency Harvest) untuk menyelamatkan modal sambil mengunci sirkulasi air.`
+                : `DOC ${pond.doc} hari (<65 hari): fokus pada Karantina Ketat (Zero Water Exchange), stabilkan oksigen & suhu, lalu lakukan uji sampel.`;
+            } else if (score >= 3) {
+              level = 'med'; title = 'Risiko Sedang — Waspada Stres Lingkungan'; badgeText = 'Risiko Sedang'; badgeCls = 'badge-warn';
+              summary = `Terdeteksi ${sym} gejala awal dengan kematian ${mort.label}.`;
+              advice = 'Kurangi pakan 30%, maksimalkan kincir air, dan evaluasi ulang 12 jam lagi.';
+            }
+
+            scr.lastResult = { level, title, badgeText, badgeCls, summary, advice, guide };
+            scr.step = 'result';
+            renderScreeningModal();
+            addHistory(`${pond.name} · ${pond.species}`, `Skrining Gejala: ${badgeText}`, `${sym} gejala, kematian ${mort.label}, DOC ${pond.doc} hari.`, level === 'high');
+            renderRiwayat();
+          }, 650);
+        },
+
+        resetScreening() { state.screening.step = 'input'; state.screening.lastResult = null; renderScreeningModal(); },
+
+        requestQuarantineToggle() {
+          const pond = state.ponds[state.pondId];
+          const next = !pond.quarantined;
+          this.closeScreeningModal();
+          openPinModal(`${next ? 'Aktifkan' : 'Nonaktifkan'} Mode Karantina di ${pond.name}?`, () => {
+            pond.quarantined = next;
+            if (next) { pond.devices.sirkulasi = false; pond.devices.pakan = false; pond.devices.kincir = true; }
+            addHistory(`${pond.name} · ${pond.species}`, next ? 'Mode Karantina Diaktifkan' : 'Mode Karantina Dinonaktifkan', next ? 'Pompa sirkulasi dikunci mati (Zero Water Exchange), pakan dijeda, kincir aktif.' : 'Sirkulasi air dibuka kembali.', next);
+            renderAll();
+            showToast(next ? `Mode Karantina aktif di ${pond.name}.` : 'Mode Karantina dinonaktifkan.', next ? 'warn' : 'ok');
+          });
+        },
+
+        closePinModal() { const m = $('pin-modal'); if (m) m.classList.remove('open'); state.pendingAction = null; },
+        confirmPin(bio) {
+          const inp = $('pin-input');
+          if (!bio && (!inp || (inp.value || '').trim() !== '1234')) { showToast('PIN salah. Gunakan PIN demo: 1234', 'warn'); return; }
+          const fn = state.pendingAction;
+          this.closePinModal();
+          if (typeof fn === 'function') fn();
+        },
+
+        setSite(k) { state.siteKey = k; renderLokasi(); },
+        selectMapPond(id) { state.pondId = id; state.mapSelectedSymbol = null; state.mapSelectedInfo = null; initCreatures(state.ponds[id].speciesKey); renderLokasi(); },
+        selectMapSymbol(ev, kind, pondId) {
+          if (ev && ev.stopPropagation) ev.stopPropagation();
+          const p = state.ponds[pondId];
+          if (kind === 'sensor' && p) {
+            state.mapSelectedSymbol = `sensor-${p.id}`;
+            state.mapSelectedInfo = {
+              title: `Pelampung Sensor · ${p.name}`, sub: `${p.species} · Baterai 92% · ${state.offline ? 'LoRa Lokal' : '4G Aktif'}`,
+              badgeText: 'Aktif', badgeCls: 'badge-ok',
+              desc: `DO ${p.do.toFixed(2)} mg/L · Suhu ${p.temp.toFixed(2)}°C · pH ${p.ph.toFixed(2)} · Salinitas ${p.sal.toFixed(1)} ppt.`,
+              actionBtn: `<button class="btn btn-primary" style="flex:1;" onclick="Tirtara.selectPond('${p.id}');Tirtara.switchTab('beranda')">Lihat Kolam</button>`
+            };
+          } else if (kind === 'aerator' && p) {
+            state.mapSelectedSymbol = `aerator-${p.id}`;
+            state.mapSelectedInfo = {
+              title: `Kincir Air · ${p.name}`, sub: `${p.species} · Daya 1 HP`,
+              badgeText: p.devices.kincir ? 'Aktif' : 'Mati', badgeCls: p.devices.kincir ? 'badge-ok' : 'badge-warn',
+              desc: p.devices.kincir ? 'Kincir berputar menyuplai oksigen terlarut.' : 'Kincir sedang mati. Nyalakan via konfirmasi PIN.',
+              actionBtn: `<button class="btn btn-primary" style="flex:1;" onclick="Tirtara.selectPond('${p.id}');Tirtara.requestDeviceToggle('kincir','Kincir Air (Aerator)')">${p.devices.kincir ? 'Matikan' : 'Nyalakan'}</button>`
+            };
+          } else if (kind === 'inlet') {
+            state.mapSelectedSymbol = 'inlet';
+            state.mapSelectedInfo = {
+              title: 'Pintu Air Masuk (Inlet)', sub: 'Saluran Pasok Utama → Parit Tengah',
+              badgeText: state.inletClosed ? 'Tertutup' : 'Terbuka', badgeCls: state.inletClosed ? 'badge-crit' : 'badge-ok',
+              desc: state.inletClosed ? 'Pintu air ditutup rapat mencegah masuknya air luar.' : 'Aliran air payau masuk normal ke petak kolam.',
+              actionBtn: `<button class="btn ${state.inletClosed ? 'btn-primary' : 'btn-coral'}" style="flex:1;" onclick="Tirtara.requestInletToggle()">${state.inletClosed ? 'Buka Inlet' : 'Tutup Inlet'}</button>`
+            };
+          } else if (kind === 'radar') {
+            state.mapSelectedSymbol = 'radar';
+            state.mapSelectedInfo = {
+              title: 'Radar Biosekuriti Wilayah', sub: 'Radius 5 km · 100% Anonim',
+              badgeText: state.radarAlert ? 'Waspada' : 'Kondusif', badgeCls: state.radarAlert ? 'badge-crit' : 'badge-ok',
+              desc: state.radarAlert ? state.radarAlert.detail : 'Tidak ada laporan gejala wabah di sekitar tambak.',
+              actionBtn: `<button class="btn btn-coral" style="flex:1;" onclick="Tirtara.requestInletToggle()">${state.inletClosed ? 'Buka Inlet' : 'Tutup Inlet'}</button>`
+            };
+          }
+          renderLokasi();
+        },
+        clearMapSelection() { state.mapSelectedSymbol = null; state.mapSelectedInfo = null; renderLokasi(); },
+
+        requestInletToggle() {
+          const next = !state.inletClosed;
+          openPinModal(`${next ? 'Tutup' : 'Buka'} Pintu Air Masuk (Inlet Utama)?`, () => {
+            state.inletClosed = next;
+            addHistory(SITES[state.siteKey].name, next ? 'Pintu Air Masuk Ditutup' : 'Pintu Air Masuk Dibuka', next ? 'Mencegah potensi air luar masuk ke tambak.' : 'Pasokan air payau dibuka kembali.', next);
+            renderLokasi(); renderRiwayat();
+            showToast(next ? 'Pintu Air Masuk ditutup.' : 'Pintu Air Masuk dibuka.', next ? 'warn' : 'ok');
+          });
+        },
+        sendAnonymousAlert() {
+          openPinModal('Kirim peringatan gejala wabah 100% ANONIM ke tambak radius 5 km?', () => {
+            addHistory(SITES[state.siteKey].name, 'Peringatan Anonim Terkirim', 'Petambak sekitar menerima peringatan tanpa identitas tambak Anda.', true);
+            renderRiwayat();
+            showToast('Peringatan anonim terkirim.', 'ok');
+          });
+        },
+
+        openEditProfileModal() {
+          const n = $('edit-name'), p = $('edit-phone'), f = $('edit-farm'), m = $('edit-profile-modal');
+          if (n) n.value = state.userName;
+          if (p) p.value = state.userPhone;
+          if (f) f.value = state.farmName;
+          if (m) m.classList.add('open');
+        },
+        closeEditProfileModal() { const m = $('edit-profile-modal'); if (m) m.classList.remove('open'); },
+        saveProfile() {
+          const n = $('edit-name'), p = $('edit-phone'), f = $('edit-farm');
+          state.userName = (n && n.value ? n.value.trim() : '') || 'User Prototype';
+          state.userPhone = (p && p.value ? p.value.trim() : '') || '0800-0000-0000';
+          state.farmName = (f && f.value ? f.value.trim() : '') || 'Tambak Pesisir Sedati';
+          const initials = state.userName.split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase() || 'UP';
+          setText('profile-avatar', initials);
+          setText('profile-name', state.userName);
+          setText('profile-phone', state.userPhone);
+          setText('profile-farm-text', `${state.farmName} · 4 Kolam Aktif`);
+          setText('header-greeting', `Halo, ${state.userName}`);
+          this.closeEditProfileModal();
+          showToast('Profil pengelola berhasil diperbarui.', 'ok');
+        },
+
+        toggleNotif(k) {
+          state.notif[k] = !state.notif[k];
+          const sw = $('notif-' + k);
+          if (sw) sw.classList.toggle('on', state.notif[k]);
+        },
+
+        testAlarm() {
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              const ctx = new AudioCtx();
+              [0, 0.22].forEach((offset) => {
+                const osc = ctx.createOscillator(), gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = offset === 0 ? 740 : 880;
+                gain.gain.setValueAtTime(0.14, ctx.currentTime + offset);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.18);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(ctx.currentTime + offset); osc.stop(ctx.currentTime + offset + 0.2);
+              });
+            }
+          } catch (e) {}
+          if (navigator.vibrate) navigator.vibrate([120, 70, 120]);
+          const btn = $('btn-test-alarm');
+          if (btn) { btn.textContent = 'Berbunyi ✓'; setTimeout(() => { btn.textContent = 'Uji'; }, 1400); }
+          showToast('Nada peringatan & getar alarm berhasil diuji.', 'ok');
+        },
+
+        setTextSize(sz) {
+          state.a11y.textSize = sz;
+          document.body.classList.remove('text-besar', 'text-ekstra');
+          if (sz === 'besar') document.body.classList.add('text-besar');
+          if (sz === 'ekstra') document.body.classList.add('text-ekstra');
+          ['normal', 'besar', 'ekstra'].forEach((s) => { const b = $('ts-' + s); if (b) b.classList.toggle('active', s === sz); });
+        },
+
+        toggleA11y(k) {
+          state.a11y[k] = !state.a11y[k];
+          const sw = $('a11y-' + k);
+          if (sw) sw.classList.toggle('on', state.a11y[k]);
+          document.body.classList.toggle('a11y-sun', state.a11y.sun);
+          document.body.classList.toggle('a11y-reduced', state.a11y.reduced);
+          renderMetrics(false);
+        },
+
+        setTimeMode(m) {
+          state.timeMode = m;
+          const tr = $('time-real'), tf = $('time-fast');
+          if (tr) tr.classList.toggle('active', m === 'real');
+          if (tf) tf.classList.toggle('active', m === 'fast');
+          tickClock();
+        },
+        toggleOffline() {
+          state.offline = !state.offline;
+          const sw = $('demo-offline-switch'), ob = $('offline-banner'), net = $('status-net');
+          if (sw) sw.classList.toggle('on', state.offline);
+          if (ob) ob.classList.toggle('show', state.offline);
+          if (net) {
+            net.textContent = state.offline ? 'LoRa' : '4G';
+            net.classList.toggle('offline', state.offline);
+          }
+          setText('sys-net-sub', state.offline ? 'Mode Lokal LoRa (tanpa internet)' : 'Terhubung ke jaringan seluler 4G');
+          const sb = $('sys-net-badge');
+          if (sb) {
+            sb.textContent = state.offline ? 'Mode Lokal' : 'Online';
+            sb.className = `badge ${state.offline ? 'badge-warn' : 'badge-ok'}`;
+          }
+        },
+        toggleMobileDemo() {
+          const dp = $('demo-panel'), bd = $('sim-drawer-backdrop');
+          if (!dp) return;
+          const open = dp.classList.toggle('mobile-open');
+          if (bd) bd.classList.toggle('open', open);
+        },
+        closeMobileDemo() {
+          const dp = $('demo-panel'), bd = $('sim-drawer-backdrop');
+          if (dp) dp.classList.remove('mobile-open');
+          if (bd) bd.classList.remove('open');
+        },
+
+        applyScenario(sc) {
+          state.scenario = sc;
+          ['normal', 'hujan', 'panas', 'asam', 'wabah', 'radar'].forEach((s) => {
+            const b = $('sim-' + s);
+            if (b) b.classList.toggle('active', s === sc);
+          });
+          this.closeMobileDemo();
+
+          if (sc === 'normal') {
+            state.ponds = createInitialPonds(); state.weather = 'clear'; state.careSuggestion = null; state.radarAlert = null;
+            initCreatures(state.ponds[state.pondId].speciesKey); renderAll(); showToast('Skenario 1: Normal & tenang.', 'ok');
+          } else if (sc === 'hujan') {
+            state.weather = 'rain'; state.pondId = 'A1';
+            Object.assign(state.ponds.A1, { do: 3.35, temp: 26.4, sal: 15.8 });
+            initCreatures('vaname');
+            state.careSuggestion = { type: 'hujan', pondId: 'A1', title: 'Hujan Deras: Oksigen (DO) Anjlok ke 3,35 mg/L', diagnosis: 'DO turun di bawah batas aman Udang Vaname (4,0 mg/L). Nyalakan kincir penuh & kurangi pakan pagi.', sliderLabel: 'Pengurangan Pakan Pagi', sliderUnit: '%', sliderVal: 30, sliderMin: 10, sliderMax: 60 };
+            this.switchTab('beranda'); renderAll(); showToast('Skenario 2: Hujan deras & DO anjlok!', 'warn');
+          } else if (sc === 'panas') {
+            state.weather = 'heat'; state.pondId = 'A2';
+            Object.assign(state.ponds.A2, { temp: 32.3, ph: 8.65 });
+            initCreatures('nila');
+            state.careSuggestion = { type: 'panas', pondId: 'A2', title: 'Siang Terik: Suhu Naik ke 32,3°C', diagnosis: 'Suhu melebihi batas nyaman Ikan Nila Salin (25–30°C). Aktifkan sirkulasi air segar bertahap.', sliderLabel: 'Durasi Sirkulasi Air', sliderUnit: ' Menit', sliderVal: 25, sliderMin: 10, sliderMax: 45 };
+            this.switchTab('beranda'); renderAll(); showToast('Skenario 3: Siang terik di Kolam A2!', 'warn');
+          } else if (sc === 'asam') {
+            state.weather = 'clear'; state.pondId = 'B1';
+            state.ponds.B1.ph = 6.25;
+            initCreatures('bandeng');
+            state.careSuggestion = { type: 'asam', pondId: 'B1', title: 'pH Air Turun (pH 6,25)', diagnosis: 'Keasaman air di bawah batas aman Ikan Bandeng (7,0). Aktifkan pompa penyeimbang pH & probiotik.', sliderLabel: 'Dosis Penyeimbang pH', sliderUnit: ' mL', sliderVal: 250, sliderMin: 100, sliderMax: 500 };
+            this.switchTab('beranda'); renderAll(); showToast('Skenario 4: pH air turun di Kolam B1!', 'warn');
+          } else if (sc === 'wabah') {
+            state.weather = 'rain'; state.pondId = 'A1';
+            Object.assign(state.ponds.A1, { temp: 26.1, do: 3.7 });
+            initCreatures('vaname');
+            state.careSuggestion = { type: 'wabah', pondId: 'A1', title: 'Indikasi Wabah / Stres Virus', diagnosis: 'Suhu anjlok pasca hujan memicu risiko WSSV pada Udang Vaname. Lakukan Skrining Gejala Cepat (2 Menit).', sliderLabel: 'Pengurangan Pakan Sementara', sliderUnit: '%', sliderVal: 50, sliderMin: 20, sliderMax: 100 };
+            this.switchTab('beranda'); renderAll(); showToast('Skenario 5: Indikasi stres virus di Kolam A1!', 'warn');
+          } else if (sc === 'radar') {
+            state.radarAlert = { detail: 'Laporan anonim (3 km hulu): indikasi bintik putih (WSSV) terdeteksi 2 jam lalu. Disarankan segera menutup Pintu Air Masuk (Inlet) sementara.' };
+            this.switchTab('lokasi'); renderLokasi(); showToast('Skenario 6: Radar Wabah Wilayah aktif!', 'warn');
+          }
+        }
+      };
+
+      // ---------- SAFE DOM BOOT ----------
+      document.addEventListener('DOMContentLoaded', () => {
+        setHTML('splash-logo', renderTirtaraLogoSVG(122, ''));
+        setHTML('header-logo', renderTirtaraLogoSVG(38, ''));
+        setHTML('scr-loading-logo', renderTirtaraLogoSVG(52, ''));
+
+        playSplash();
+        initCreatures(state.ponds[state.pondId].speciesKey);
+
+        const pc = $('pond-canvas');
+        if (pc) pc.addEventListener('click', handleCanvasTap);
+        const rc = $('riwayat-chart-canvas');
+        if (rc) rc.addEventListener('click', handleChartTap);
+
+        tickClock();
+        renderAll();
+        requestAnimationFrame(renderPanoramaFrame);
+
+        setInterval(tickClock, 1000);
+        setInterval(tickSensors, 1800);
+      });
+    })();
+  </script>
+</body>
+</html>
